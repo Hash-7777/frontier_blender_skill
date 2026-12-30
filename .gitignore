@@ -1,0 +1,24 @@
+# never leaves this computer: voices of people, films, pictures, work in progress
+voices/
+*.wav
+frames/
+stills/
+films/
+out/
+fx/
+cache/
+sim/
+*.npy
+render.log
+*.part.png
+
+scripts/hear
+scripts/encode
+scripts/lift
+__pycache__/
+.DS_Store
+*.local.md
+*.local.txt
+node_modules/
+.venv/
+venv/

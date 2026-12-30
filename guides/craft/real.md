@@ -1,0 +1,94 @@
+# Making a rendered shot look photographed
+
+For shots built in Blender with `blender/bl_kit.py`. `showcase/` holds eight finished ones to read, not to reuse. `guides/craft/kit.md` lists every tool with its call.
+
+## When to use it
+
+Use a built world when depth, light or matter tells the story: a result becoming a real object, parts that make sense from one place, a scale the eye enjoys. Use the recorded app when the point is proof. Mix them: `display('take/0001.png', width, frame, take=(frames, first))` plays a real recording on a screen standing in the room, and its light falls on the desk.
+
+The 3D has to say something true. Before building, finish this sentence: *this shot is in 3D because ...* If the answer is "it looks better", cut it.
+
+## What makes the eye believe
+
+In the order that matters. A shot that looks computer-made is nearly always failing one of the first three.
+
+1. **One light with a reason.** A window, a sun, a lamp. Out of doors `daylight(up, turn)` (`blender/daylight.py`): a sun 6 to 15 degrees high and from the side draws every edge. Then a weak second one so shadows are not black. Move it or let it change: a sun crossing a wall and a bulb coming on are the cheapest believable movement there is.
+2. **True size and a true lens.** Build in meters. 45 to 85 mm for things on a table, 28 to 40 for places. Let the aperture follow: a small thing close up has a shallow field, a courtyard does not.
+3. **Nothing is even.** Take surfaces from `blender/surfaces.py`, or build one with its `Surface`: color, shine and relief vary together, at three sizes at once (across the room, at arm's length, nose to it), and each has a history: thrown, brushed, handled, damp at the foot. Every edge is rounded, by a millimeter on small things, while flat faces stay truly flat.
+4. **Things touch and hold each other.** A floating part needs a rod, a wire or a hand. Contact shadows, a foot under a screen, coffee in the cup.
+5. **A few ordinary things nearby**, for size, out of focus, in colors from the same family.
+6. **Thin things let light through**: china, paper, leaves, cloth (`china`).
+7. **Bright pictures.** Expose for the brightest thing that must keep detail. If most of the frame is near black, light the place, not the product.
+
+## Movement
+
+- Every value is a function of the frame through `bake`, so a frame always draws the same picture.
+- `ease` for cameras. For **things**, `blender/physics.py`: they fall, strike, rock, swing and settle by the real equations, in real seconds (`sec(f)`). A thing that glides to a stop in the air reads as a cartoon. Keep `land` for lettering and flat graphics.
+- **A knock goes somewhere.** What lands shakes what it lands on: the coffee ripples, the screen trembles, the camera feels a millimeter of it. Keep one list of knocks (when, how hard) and feed them all from it, and the sound too.
+- Nothing stays perfectly still outdoors, and nothing sways for ever: every movement dies away at its own rate, tall things slowly, short things quickly.
+- Motion blur stays on (a half-frame shutter; in bright sun a phone is faster: `scene.render.motion_blur_shutter = .22` for slowed time, or drops and wheels turn to mush). It is most of what makes movement look filmed.
+- One camera move with a purpose: it ends where the idea becomes clear. Move the focus as well; shifting it from the real screen to the real thing tells a story with no words.
+- Judge every third frame as a moving picture before rendering the rest. Too slow is the usual fault: `PACE=1.3` quickens cameras and `ease`, while anything timed with `sec(f)` keeps its true speed.
+
+## Tools for matter
+
+`blender/matter.py`: wear on edges (`S.edge()`), dirt in folds (`S.hollow()`), brushed shine (`brushed`), light in and through thin things (`under`, `through`), paint (`lacquer`), one sheet of glass (`pane`), a road (`tarmac`), the color of distance (`air`), blocks and skins without a hard corner (`form`, `skinned`), a real badge (`badge`). What each kind of thing needs to stop looking like a toy: `things.md`.
+
+Two layers that nearly touch flicker in small blocks: leave four tenths of a millimeter between them. Things that shine by themselves keep their color up to a strength of about 5; above 10 they burn to white.
+
+## Look, object, fix
+
+Render three frames (start, middle, end) at half size and few rays. Look at them as a photographer would and write the objections down. Before any long render look at one frame of every shot at full size too: thin letters, grain on dark metal and a glare behind a label show only there. Typical ones, with the fix:
+
+| Seen | Fix |
+|---|---|
+| The subject is cut by the frame | shorter lens or aim lower; check the first and last frames, not only the middle |
+| A light comes on and little changes | bring a wall or a table closer to it, let the shade glow, lower the room light |
+| Crumbs of a cut-up mark hang in the air | grow the cuts along the strokes (`trace_mark.py --cells`), one rod a part |
+| Glare over a screen or a picture | rougher picture faces, larger softer lights, lights that ease off as it is to be read |
+| Metal looks like plastic | something to reflect: a sky, a warm wall, a strip of light; then a finer bump |
+| Tiles or boxes look like pillows | the flat faces are being shaded round: flat faces flat, only the rounded edge smooth |
+| Metal looks like painted card | it faces an empty sky: put something behind the camera for it to look at, dark openings beside light walls |
+| Shadows are only soft smudges | one small far light through something with a shape (a window, a branch), plus the weak wide one |
+| Fine texture is gone from the soft parts | the noise cleaner ate it: `CLEAN=ACCURATE`, more rays, and put the texture in the color, not only in the relief |
+| A thing with no visible means of support or power | a rod under its center of weight, a cable, a hinge |
+| Water that only shimmers | rings where something fell, at the speed water allows, and its light on the nearest wall |
+| A clean plate on a clean floor | second tone, bump, a neighbor, a shadow from something outside the frame |
+
+Then check the physics on its own, before any full render: play the shot small and quick, and step through the frames around every landing. Ask of each thing: what lets it go, what stops it, where does the energy go, what else would have moved?
+
+## Big dark places: halls, stations, night
+
+- **Haze goes gray** when a strong sun shines through it: black sky turns to fog. Each lamp has its own strength inside the haze (`volume_factor`); give the sun a little, the ceiling almost none, and a sun that lights only the far scenery none at all.
+- **Two suns, two worlds.** A planet outside the window needs its own light. Put it in its own collection and link one sun to it and one to the hall, or the sun that suits one burns the other.
+- **Dark metal needs pale things to look at.** Struck gold facing a dark room is brown: a soft card behind the lens, a little to one side, so half the relief catches it.
+- **Letters over a busy window cannot be read.** Tip the view down until a plain dark floor is behind them, and open the lens so the floor's lines melt.
+- **A machine is judged by its joints and its hand.** A seam takes the shell's own round section, a hair larger (a `lathe` ring around it, for example); a flat plate used as a seam shows its corners from every other side. Give each joint a sunk cap with bolts, the hand a rounded head, open ribs, links with pins and ribbed pads, and one material for all its lights, so that cool, red and green can say moving, stopped and allowed. Look at it close from four sides before it goes into a film.
+- **A robot arm must be able to get there.** Work its joints out from where its fingers should be, for every frame. If it falls short, its foot stands too far away: measure from shoulder to wrist and move the foot, not the target. Start the search from many poses and keep the one with the least twisted joints. Give it the habits of a machine: a hard stop, one small rock, the faint tremor of a motor that is holding.
+- **Grip a turning thing at the two points it turns about.** Then the fingers may close on it while it spins, and its face stays free for the lens.
+
+- **City lights: a map says where, points say how.** A night photograph is soft from near. Use it as a chance map, throw fifty thousand small points by it, of very different brightness, and keep a second channel with the moment each one is lit.
+- **Night from orbit.** The sun goes under the edge of the world, not out. The air is dark blue on the night side, orange where the sun stands just behind it. Lamps for things in the foreground must be linked to those things only, or they light a desert.
+
+## A small camera in somebody's hand
+
+It breathes: a few slow sines on place and aim, a little more turn than travel, never at rest (three sines of unrelated speeds, half a degree at most). It sees deep, because its sensor is small: nearly double the f-number a big camera would have. Its picture is soft in contrast and firm at the edges: a gentler view transform while drawing, then once over the joined film a small glow round what is bright, a little sharpening, fine grain (`look.txt`, read by `render_film.py join`). Shots that continue each other share one sway.
+
+## Things held, things people own
+
+- **A grip is two surfaces that touch.** Bring the hand down along the thing's own axis, set the gap to the width at the height of the pads less half a millimeter, keep handles clear of the fingers, and close in time with a small stop.
+- **Known objects have known sizes.** A laptop is 312 by 221 by 11 millimeters, its keys sit 19 apart and go down one. Real rows with their real widths and legends, a glass plate, a thin black frame, a hinge, holes for the sound: then nobody asks what it is. No maker's mark.
+
+## Taken apart
+
+An exploded view is made of true parts, not of slices. Give each piece the way it would really go: bolts out of their plate and outward, rings and plates along the joint's axis, shells back along the arm, pads off the fingers, a coin into two faces and its rim. They leave in order, let go with a click, swing a little past their place and breathe; they come home last one first, faster and faster, and the smallest close at the end. The empty space between the pieces is what makes it readable: twice what looks right on paper (`showcase/watch/scene.py`).
+
+The order of the looks matters as much as the order of the parts: real, lines, open, close, gray, color (`../movie/motion.md`).
+
+## The product's mark
+
+`python3 blender/trace_mark.py logo.png mark.json` turns the real file into outlines Blender can pull into solid shapes; `--cells 13` cuts it into connected parts. Use it as given: change its material and its light, never its drawing.
+
+## Honesty
+
+A built world is an illustration. A result shown in it keeps the shape the product really gave, the screens in it are real, and the end card or the description says the scene was rendered.

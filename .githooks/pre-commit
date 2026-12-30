@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Refuses a commit that would put a secret, a private note, a film or something heavy into this repository.
+# Once for each clone:  git config core.hooksPath .githooks
+set -uo pipefail
+fail=0
+problem() { [ "$fail" -eq 0 ] && printf '\nThis commit was refused:\n\n' >&2; fail=1; printf '  %s\n' "$1" >&2; }
+staged="$(git diff --cached --name-only --diff-filter=ACM)"
+[ -z "$staged" ] && exit 0
+
+while IFS= read -r f; do
+  case "$f" in
+    *.local.md|*.local.txt) problem "$f is a private note" ;;
+    .env|.env.*|*.pem|*.key|*.p12|*.p8) problem "$f may hold a secret" ;;
+    *.DS_Store|*__pycache__*|node_modules/*|*\ 2.*) problem "$f is not part of the project" ;;
+    voices/*|films/*|frames/*|stills/*|out/*|cache/*|*.wav|*.mov|*.mp4|*.m4a|*.blend|*.blend1|*.npy|*.exr) problem "$f is work or footage, not source" ;;
+  esac
+  if [ -f "$f" ]; then
+    n=$(wc -c <"$f" | tr -d ' ')
+    [ "$n" -gt $((2 * 1024 * 1024)) ] && problem "$f is larger than 2 MB: make it smaller"
+  fi
+done <<< "$staged"
+
+added="$(git diff --cached --diff-filter=ACM -U0 | grep '^+' | grep -v '^+++' || true)"
+look() { printf '%s' "$added" | grep -qE "$1" && problem "$2"; }
+look '\bsk-[A-Za-z0-9_-]{20,}' 'a key of a model provider'
+look '\b(csk|xai|nvapi|tvly)-[A-Za-z0-9_-]{16,}' 'a key of a provider'
+look '\b(gsk|hf|fw)_[A-Za-z0-9]{20,}' 'a token of a provider'
+look 'AIza[A-Za-z0-9_-]{30,}' 'a key of a provider'
+look 'gh[pousr]_[A-Za-z0-9]{30,}' 'a token of the code host'
+look 'AKIA[A-Z0-9]{16}' 'a key of a cloud provider'
+look 'BEGIN [A-Z ]*PRIVATE KEY' 'a private key'
+look '\b(192\.168\.[0-9]{1,3}\.[0-9]{1,3}|10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\b' 'an address in a private network'
+look '/(Users|home)/[a-z]' 'a folder of somebody'"'"'s computer'
+
+python3 scripts/self_test.py words >/tmp/words.$$ 2>&1 || problem "$(grep WRONG /tmp/words.$$ | cut -c1-400)"
+rm -f /tmp/words.$$
+
+if [ "$fail" -ne 0 ]; then printf '\nNothing was committed. Take a file out with: git restore --staged <file>\n\n' >&2; exit 1; fi
+exit 0

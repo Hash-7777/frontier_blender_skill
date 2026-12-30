@@ -1,0 +1,10 @@
+{
+ "command": ["my-engine", "--text", "{text}", "--out", "{out}", "--voice", "{ref}", "--seed", "{seed}"],
+ "ref": "me",
+ "use": "{{NAME}}",
+ "say_as": {},
+ "landscape": {
+  "a1": "The first line, as you would tell it to a friend.",
+  "a2": "And the second one."
+ }
+}

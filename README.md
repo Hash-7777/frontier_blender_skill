@@ -1,0 +1,143 @@
+<p align="center"><img src="assets/hero.webp" width="100%" alt="An old red lantern burning on a wooden table in front of dark printed wallpaper"></p>
+
+<h1 align="center">Frontier Blender Skill</h1>
+
+<p align="center"><b>Movie studio grade output. From one sentence. On the computer you already have.</b></p>
+
+<p align="center">
+<a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#any-frontier-model">Any frontier model</a>
+</p>
+
+<br>
+
+You type a wish. Your AI agent writes the scene, lights it, looks at its own picture, says what a photographer would object to, and does it again until nothing is left to object to. Blender draws it.
+
+This folder is what turns an agent into the whole studio: the kit, the eye, the ear, and the notes of everything that ever went wrong.
+
+> *"An old lantern burns on a table in a house nobody has lived in for years."*
+
+The picture above. No photograph, no scan, no downloaded model: shape, rust, wood, wallpaper and dust are made of numbers, and the picture was drawn in 28 seconds on a laptop with 8 GB.
+
+<br>
+
+## The movie road
+
+<p align="center"><img src="assets/frames.webp" width="100%" alt="Six film frames: a blue sports car in front of an explosion, a creature reaching for the lens, the creature crouching among covered figures, a road that builds itself, an old hallway, a laptop on a desk"></p>
+
+Teasers, trailers, launch films, title sequences, creatures, loops. With a story, a clock, a score of its own, a voice if you want one, and a master that passes its checks.
+
+| | |
+|---|---|
+| **A story that moves** | twelve ideas, the likely ones thrown away, a first picture that asks something the film answers |
+| **The whole film before breakfast** | a moving draft of every shot with its sound: 285 pictures in 13 seconds |
+| **A person behind the lens** | steps, breath, weight, a glance over the shoulder, instead of a camera on rails |
+| **Light with a reason** | lamps that die like a wire that cools, dust you can see the light in, a grade like a print |
+| **Sound with a cause** | every step, crack and breath at its true angle and distance, in a hall, a room or a field |
+| **A night that ends well** | ray traced films on a small computer, with honest hours told before the start |
+
+### Matter is a decision
+
+<p align="center"><img src="assets/matter.webp" width="100%" alt="One picture in five kinds of matter: real, mesh, clay, blueprint, neon"></p>
+
+The same shot as film, mesh, clay, blueprint or light. Worlds that build themselves, come apart, and heal, in one unbroken take.
+
+### Creatures that hold a close-up
+
+<p align="center"><img src="assets/face.webp" width="100%" alt="Four stages of one creature, from a cloak full of eyes to a horned, scarred face"></p>
+
+One creature, four rounds with the critic. Bones first, dried skin stretched over them, then every scar. The guide keeps the reason for each step, so yours starts where this one ended.
+
+<br>
+
+## The game road
+
+<p align="center"><img src="assets/asset.webp" width="100%" alt="A lantern as a full model, in the game, as a wire mesh, its colliders, four levels of detail, its maps and its measurements"></p>
+
+The same lantern, made to run sixty times a second. **56,156 triangles become 1,866**, and you need a moment to say which is which.
+
+```
+python3 $SKILL/scripts/game_asset.py new lantern
+cd lantern && python3 $SKILL/scripts/game_asset.py make
+```
+
+One command, under a minute: light model, even texture net, baked maps, far copies, colliders, weight, files for four kinds of engine, and a report. Nothing in it is a guess.
+
+| | |
+|---|---|
+| **Far copies that know their distance** | the error is measured in millimeters, and each copy says from how many meters nobody can see it |
+| **Counted like the chip counts** | corners after borders, edges and materials, not the number in the corner of a window |
+| **It falls like the real thing** | mass, balance and tipping angle from its volume: this lantern weighs 0.92 kg and tips at 25 degrees |
+| **Read back before you get it** | the file is opened again in an empty scene and compared with what went in |
+| **Any model, checked** | `game_asset.py check thing.glb` names every fault in a file, whoever made it |
+| **Bones, clips, wind, kits** | feet that do not slide, cycles that close, floors on which no wheel stumbles |
+
+<br>
+
+## Effects
+
+<p align="center"><img src="assets/effects.webp" width="100%" alt="Three effects over time: a blast, a small fire, a ring of blue light"></p>
+
+Blasts, embers, dust, hits, spells. Built from layers that each have one job, the same on every run, drawn into a film or packed into a sheet for a game, with their price: how many are alive, and how often they paint the screen.
+
+```
+python3 $SKILL/scripts/flipbook.py blast grid=8x8
+```
+
+<br>
+
+## Six more, with their whole source
+
+<table>
+<tr><td width="50%"><a href="showcase/pins/scene.py"><picture><source type="image/avif" srcset="showcase/pins.avif"><img src="showcase/pins.webp" width="100%" alt="Thousands of pins form an eye"></picture></a></td><td width="50%"><a href="showcase/silk/scene.py"><picture><source type="image/avif" srcset="showcase/silk.avif"><img src="showcase/silk.webp" width="100%" alt="A sheet with nobody under it"></picture></a></td></tr>
+<tr><td><b>Pins.</b> Twenty-two thousand of them look at you.</td><td><b>Silk.</b> Somebody stands up under a sheet, and is gone.</td></tr>
+<tr><td><a href="showcase/watch/scene.py"><picture><source type="image/avif" srcset="showcase/watch.avif"><img src="showcase/watch.webp" width="100%" alt="A watch movement falls together"></picture></a></td><td><a href="showcase/sand/scene.py"><picture><source type="image/avif" srcset="showcase/sand.avif"><img src="showcase/sand.webp" width="100%" alt="Sand forms figures on a steel plate"></picture></a></td></tr>
+<tr><td><b>Watch.</b> Forty parts fall together, and it runs.</td><td><b>Sand.</b> Salt takes the shape of a voice.</td></tr>
+<tr><td><a href="showcase/neon/scene.py"><picture><source type="image/avif" srcset="showcase/neon.avif"><img src="showcase/neon.webp" width="100%" alt="A neon sign in a wet street"></picture></a></td><td><a href="showcase/paper/scene.py"><picture><source type="image/avif" srcset="showcase/paper.avif"><img src="showcase/paper.webp" width="100%" alt="A paper whale"></picture></a></td></tr>
+<tr><td><b>Neon.</b> First only its reflection, trembling.</td><td><b>Paper.</b> A whale, moved by hand, two pictures a pose.</td></tr>
+</table>
+
+They are here to be read, never to be repeated: the skill remembers what a film used up, and will not do it twice.
+
+<br>
+
+## Start
+
+You need Blender 5 and an AI agent that can write files and run a command.
+
+1. Put this folder where your agent looks for skills, or tell it: *read `SKILL.md` in this folder and follow it.*
+2. Say what you want.
+
+```
+Make a 20 second teaser for my bakery. It opens at four in the morning.
+```
+```
+Make me a market stall for a phone game, with crates, a cloth roof and three kinds of fruit.
+```
+```
+Check this model and tell me why my game got slow.
+```
+
+`python3 scripts/doctor.py` says what is on your computer and what is missing. Nothing is installed without your yes.
+
+## Any frontier model
+
+Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions (how it reaches Blender, whether it sees pictures, how long a command may run, how much it can hold, whether it can start others) and gives it the way that fits. Strong eyes get the light, strong mathematics gets the clay, and a model that cannot see measures instead of guessing.
+
+## What is inside
+
+```
+SKILL.md        the front door: two roads, twelve laws
+AGENTS.md       the same skill for every model
+blender/        the kit: light, lens, matter, clay, physics, people, water, fire, effects, game
+scripts/        clock, draft, render, sound, voice, checks, delivery, game assets, effect sheets
+guides/     craft for both roads, movie, game: every guide is one step
+showcase/       finished clips and their source
+template/       the film and the asset every new work begins with
+```
+
+`python3 scripts/self_test.py` holds the whole kit against known answers: a box whose weight is known, a walk whose speed is known, a sound that has to come from the left.
+
+<br>
+
+<p align="center"><b>Made by <a href="https://github.com/Hash-7777">Seif Hashish</a></b></p>
+<p align="center">For films only, there is its older sister: <a href="https://github.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill">the motion graphics skill</a>.</p>

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Holds the message to the house style: who, which project, what, how it was checked. No pictures typed as text, no second author.
+set -uo pipefail
+python3 - "$1" <<'P'
+import re, sys
+s = '\n'.join(l for l in open(sys.argv[1], encoding='utf-8').read().split('diff --git ')[0].split('\n') if not l.startswith('#') and l != '- No API keys, tokens, credentials or personal data are included.'); bad = []
+for part in ('Developer: Seif Hashish', 'Project: frontier_blender_skill', 'Summary:', 'Verification:'):
+    if part not in s: bad.append(f'"{part}" is missing')
+if re.search('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]', s): bad.append('a picture typed as text')
+if re.search(r'co-authored-by|generated (with|by)|assisted by', s, re.I): bad.append('a second author')
+if re.search(r'/Users/|localhost|127\.0\.0\.1|/tmp/|\bapi\b|vulnerab|exploit|borrow|adapted from|ported from|inspired|found by|\baudit|as requested', s, re.I): bad.append('a word or path the rules keep out: ' + re.search(r'/Users/|localhost|127\.0\.0\.1|/tmp/|\bapi\b|vulnerab|exploit|borrow|adapted from|ported from|inspired|found by|\baudit|as requested', s, re.I).group(0))
+first = s.strip().split('\n')[0]
+if len(first) > 90 or first.endswith('.'): bad.append('the title: at most 90 letters, no full stop')
+if bad: print('\nThis message was refused:\n\n  ' + '\n  '.join(bad) + '\n', file=sys.stderr); sys.exit(1)
+P
