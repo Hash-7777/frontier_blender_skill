@@ -1,4 +1,4 @@
-<p align="center"><picture><source type="image/avif" srcset="assets/film/teaser.avif"><img src="assets/film/teaser.webp" alt="Moments of DON'T TYPE IT, a horror film made with this skill: somebody types the words a hallway, a hallway builds itself, a door opens on a night sea, a giant wave stands behind a lighthouse, a horned creature turns to clay and then to lines, the pieces come together as a bright room, and a last door carries the name Frontier Blender Skill" width="100%"></picture></p>
+<p align="center"><picture><source type="image/avif" srcset="assets/film/teaser.avif"><img src="assets/film/teaser.webp" alt="Moments of DON'T TYPE IT, a horror film made with this skill: a horned creature leans into the lens and turns to clay and then to lines, a door opens on a night sea, a giant wave breaks, a face is carved out of clay, doors lead from a calm sea to a meadow, a street and an explosion, and the name Frontier Blender Skill appears" width="100%"></picture></p>
 
 <h1 align="center">Frontier Blender Skill</h1>
 

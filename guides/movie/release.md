@@ -95,9 +95,9 @@ Every site gets its own text. The same one everywhere reads like an advertisemen
 
 A page with six small loops shows more than a page with one link. `scripts/page_clips.py` cuts them from the finished film: silent, 3 to 7 seconds, 70 to 400 KB, a still beside each.
 
-- **On top one of 15 seconds that tells the whole story:** the wish that is typed, what it builds, the danger, the change, the name. Below it pairs, each with one sentence.
+- **On top one of 7 seconds, the strongest picture first:** ten moments of half a second, sped up (`@2`) where something grows, the name at the end. The first try told the whole story in 15 seconds and was called slow, with parts nobody needs: typing, an empty room, an eye that opens. Below it pairs, each with one sentence.
 - A moment earns its place if it is understood in one second without sound. Something is built, opened, changed. A turn of the head is a gray smear there, a sudden scream has no place on a page.
-- What is over too soon runs at half speed (`@.5`). What is dark or far is cut closer (`zoom=1.4`). Lay every clip out as a sheet and look for labels that belong to the moment before.
+- What is over too soon runs at half speed (`@.5`), what only builds up runs at two to four times. What is dark or far is cut closer (`zoom=1.4`). Lay every clip out as a sheet and look for labels that belong to the moment before.
 
 ## Short pieces of the same film
 

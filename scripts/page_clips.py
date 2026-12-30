@@ -4,7 +4,7 @@
 
   python3 page_clips.py film.mp4 assets/teaser 13.7-14.7,30.5-31.8,154.2-156.3 wide=960 still=31.2        moments of the film, in its seconds, one after the other
   python3 page_clips.py film.mp4 assets/water 39.8-40.4,42.2-42.7                                          640 wide, for two in a row
-  ... 39.9-40.3@.5                       this moment at half speed, for what is over too soon;  zoom=1.4 the middle only, for a dark or far picture
+  ... 39.9-40.3@.5                       this moment at half speed, for what is over too soon; @3 three times as fast;  zoom=1.4 the middle only, for a dark or far picture
 
 Writes assets/teaser.avif and assets/teaser.webp and prints the lines for the page. most=500 is the size it may have, in kilobytes: it goes down in quality until it fits and says how far.
 Choose by what is understood in one second without sound: something is built, opened, changed. Leave out quick turns of the head, they cost the most and show nothing, and flashes. Needs ffmpeg with an AV1 encoder, and Pillow."""
