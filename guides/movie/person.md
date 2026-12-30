@@ -35,6 +35,7 @@ Sharp pictures stutter in a quick turn. `finish.turned()` smears the picture alo
 - **Backward through a wall gives empty pictures.** A lens that leaves a room rises first, then moves back. Search the draft for pictures without any contrast.
 - **The lamp that follows a face gets weaker as the face comes near,** or the best moment is a white blot. If it is drawn already: divide by a soft copy of the brightness, then sharpen the small shadows.
 - **Look at the second picture of every loud moment.** What screams must be lit.
+- **Who looks at you looks with everything.** Body, neck, head and eyeballs turned to the lens in every picture: `face_to(root, head, face, eye, way, near)`. A face turned aside in a loud moment is furniture. At 20 mm and 20 cm it fills the picture.
 
 ## Doors
 

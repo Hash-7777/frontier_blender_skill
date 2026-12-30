@@ -25,6 +25,7 @@ s.save('sound/film.wav')
 - Make the knock from the thing struck: small and hard is high and short, large and wooden low and short, brass rings, cloth breathes.
 - A crowd of pieces is a crowd of clicks (`grains`), louder where the picture moves more. One stock whoosh never sounds like it.
 - Nothing sounds without something moving, and nothing large moves in silence unless the silence is the point.
+- **Big water** goes and comes by its causes: `water_sound.py` (`guides/craft/water.md`).
 - A place has a sound: rain, a hall, a room at night. Very low, all the way through, and it is what makes the cut to silence work.
 
 ## Under a voice
@@ -83,6 +84,7 @@ Voices computed from tones failed three times: "a computer", "a motor bike". Rea
 - Breath hides clicks. When teeth must be heard, the breath steps back.
 - A question that matters gets its own space: 8 dB over the room between 400 and 3,500 Hz.
 - **Who is heard?** Write every layer to its own track and take each step, key and breath against everything else at that moment: 8 to 15 dB over a quiet room, about 3 under in a chase.
+- **What the moment is about stands 6 dB over all the rest,** between 300 and 5,000 Hz, where a phone plays. Usually the rest steps back (crowd down 4, music by half) instead of the one getting louder. A scream can be in the mix and still nobody hears *her*.
 - **Say loudness in dB, never as a gain.** The same gain gave -18 and -4 dB on two tries of the same call.
 - **Mute test:** leave a layer out. If nothing is lost, it goes.
 - Never trust one measurement. "Everything is at -27 dB" was the measurement's fault.

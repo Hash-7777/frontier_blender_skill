@@ -2,6 +2,7 @@
 """A person who walks and looks, not a camera on rails. Plain numbers, works inside and outside Blender.
   w = Walk(places=[(seconds, x, y, height of the eyes)], looks=[(seconds, yaw, pitch, roll)], lenses=[(seconds, millimeters)], shocks=[(seconds, how hard)])
   w.eye(t) place;  w.gaze(t) yaw, pitch, roll in degrees;  w.body(t) where the chest points;  w.lens(t);  w.STEPS every footfall in seconds (for the sound);  w.speed(t);  w.arc(t) meters walked
+  face_to(root, head, (.08, 0, .06), eye, way, near=.2)          somebody looks straight into the lens: body, neck and head turned together, in every picture
 Yaw 0 looks along +Y, 90 to -X, -90 to +X. Heights: 1.62 standing, 1.13 sitting, .34 on the floor. Leave a mark wherever he stops: the curves never slide past one."""
 import numpy as np
 def pchip(K):
@@ -41,3 +42,15 @@ def through(w, fps=24, first=0.0, sensor=36):
         if last and last.dot(q) < 0: q.negate()
         last = q.copy(); c.location = w.eye(t); c.rotation_quaternion = q; d.lens = w.lens(t); c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_quaternion', frame=f); d.keyframe_insert('lens', frame=f)
     return c
+def face_to(root, head, face, eye, way, near=.25, lean=0.0, roll=0.0, keep=None):
+    """root: the empty that carries the body, which looks along its own +X; head: the empty at the neck, a child of root; face: the middle of the face seen from the neck, in meters. eye: the lens, way: where it looks.
+    near: meters from lens to face; with a 20 mm lens .20 fills the picture. lean: degrees the body bends forward. keep(neck) gives back a neck that stays inside the room; the face goes on looking at the lens from there.
+    Call it for every picture, then turn the eyeballs to the same `eye`. Returns the middle of the face: put its lamp beside that."""
+    import math
+    from mathutils import Matrix, Vector
+    e, k = Vector(tuple(eye)), root.scale.x; m = Vector(face) * k; P = e + Vector(tuple(way)).normalized() * near
+    for _ in range(5):
+        d = (e - P).normalized(); a = math.atan2(d.y, d.x); H = Matrix.Rotation(a, 3, 'Z') @ Matrix.Rotation(-math.asin(d.z), 3, 'Y') @ Matrix.Rotation(math.radians(roll), 3, 'X'); neck = P - H @ m
+        if keep: neck = Vector(tuple(keep(neck)))
+        P = neck + H @ m
+    B = Matrix.Rotation(a, 3, 'Z') @ Matrix.Rotation(math.radians(lean), 3, 'Y'); root.rotation_mode = head.rotation_mode = 'XYZ'; root.rotation_euler = B.to_euler('XYZ'); head.rotation_euler = (B.inverted() @ H).to_euler('XYZ'); root.location = neck - B @ (head.location * k); return P

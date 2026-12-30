@@ -26,10 +26,22 @@ foam, _ = places.waterline(hull, 0, .13); foam.data.materials.append(W.foam_matt
 
 `tiles.py road` writes a second picture, `_low.png`: how deep each place lies. Rain fills it from the deepest. First the whole ground gets darker and a little shiny, then water stands at the curb, in wheel tracks and where somebody dug. In a puddle there is no relief of the ground: it is flat, dark, and shows the sky.
 
-## A wave that threatens
+## A wave that breaks
 
-- **First take something away.** The lamp of the tower dies, the water leaves, things lie on the bare ground of the sea, it is quiet. Then the wave.
-- One sheet, lifted along a moving line, its top leaning forward, its front hollowed. Foam and the green light through the thin crest come from the same number: how near a point is to the crest.
-- Its shadow arrives before it does.
-- **What moves must stop at the wall.** Look at the picture in which the door closes: a wave once came through the wallpaper seven meters ahead of itself.
-- Afterward, one small black pool that grows under the shut door for four seconds. The cheapest and best echo of a big scene.
+```python
+from breaker import Breaker
+B = Breaker(high=14, level=-1.4, day=0); B.graze(60)          # from 1.5 m at a beach to 15 m; day=1 in sunlight, then without graze
+B.run(lambda t: 44 - 9 * t, eye=lambda t: (0, 0, 1.9), broken=lambda t: .3 + .14 * t)          # meters away, the lens, 0 steep to 1 thrown over
+```
+
+**What makes it a wall:** one smooth face, one color running from teal to black, foam as dots. **What makes it water:**
+
+- **Its shape is made new for every picture.** Back, crest, thrown lip, hollow face, foot; and how far it has broken differs along it, so one end curls while the other still stands.
+- **Everything on the face climbs.** The water is drawn up, so ribs and threads of foam run upward, pulled long.
+- **Torn white water is round and lumpy.** Pointed ridges are ice or snow.
+- **Drops are one or two pixels thick,** many thousands, each on its way, as long as an open shutter sees it. Thicker ones are needles. Mist behind the crest and at the foot.
+- **A light that grazes from one side.** From the front the relief is gone, and it is a wall again. Let only the wave have it.
+
+**The scene round it:** first take something away. The lamp of the tower dies, the water leaves, things lie on the bare ground of the sea, it is quiet: half a second of almost nothing. Then the wave. Its shadow arrives before it does. What moves stops at the wall: look at the picture in which the door closes. Afterward one small black pool that grows under the shut door, the cheapest echo of a big scene.
+
+**Its sound:** `scripts/water_sound.py`: `leaves()`, `comes(far=)`, `lands()`. Loudness and brightness follow from the distance.

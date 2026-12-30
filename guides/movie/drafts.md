@@ -64,4 +64,4 @@ python3 $SKILL/scripts/flicker.py out/full/film.mov   never more than three flas
 $SKILL/scripts/deliver.sh out/full/film.mov My-Film   MOV, MP4 and a copy for a phone
 ```
 
-A fault in ten pictures is ten pictures of work: `redraw`. Say what is wrong and how long the mending takes, and let the person decide; do not start another long render by yourself.
+A fault in ten pictures is ten pictures of work: `redraw`. Then look at the five pictures on each side of the new part: a changed thing throws a changed shadow. Put the joint inside a fast turn of the head, or take that one picture half from the old and half from the new. Say what is wrong and how long the mending takes, and let the person decide; do not start another long render by yourself.

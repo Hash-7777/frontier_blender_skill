@@ -108,6 +108,15 @@ S.mesh(); S.light(h=8.5)          # the sun of that country, at that hour
 
 **Trees that grow.** Every branch fights for light, the losers die, and what is left looks like a tree because it became one. Leaves with veins, a fold and light through them, built one by one near the lens, as cards on one shared sheet for a game. Wind comes from somewhere and arrives late at the tips. Water follows the wind that blew over it.
 
+<p align="center"><img src="assets/wave.webp" width="100%" alt="A wave of fourteen meters about to break at night, foam torn upward along its face, the moon behind it"></p>
+
+**Waves that break.** Not a sheet that is lifted: a crest, a thrown lip and a hollow face, shaped new for every picture, with foam that climbs, spray and mist. By night or by day, from a beach to a disaster, and with its sound: the water that is pulled away, the silence, and what comes back.
+
+```python
+B = Breaker(high=14, level=-1.6); B.graze(75)
+B.run(lambda t: 31 - 9 * t, eye=lambda t: (0, -2, 2))          # meters away at every second
+```
+
 ### Never slower
 
 A game that got prettier and slower got worse. So every change is weighed:

@@ -64,6 +64,8 @@ One smooth glide up with both arms raised reads as cheering. What worked:
 - **Judge it as lines first:** the skeleton drawn from the victim's eyes and from the side takes three seconds and shows hands out of reach, horns in the ceiling, limbs in walls.
 - **An open claw:** the wrist well inside the picture, fingers forward and a little up, bent 4 to 22 degrees, spread wide. Fingers straight at the lens are a lump.
 
+**A mouth that screams:** the jaw turns down **and back** round its hinge before the ear, 27 to 30 degrees; lips stay thin, the upper teeth show, cheeks fall in, both lids stand off a small pupil. An even round hole with a thick rim is a doll.
+
 **A scream one can see:** jaw 20 degrees wider in .2 s, the head shaking 7 degrees five times a second, one weak lamp from below for that moment. Too strong, and the sockets fill with light and the face turns friendly.
 
 ## Its light
@@ -86,6 +88,8 @@ Real throats, never computed tones: see `sound.md`, "Voices of things that never
 | a cut-off arm | it left the block of cells | `c.room()` names the side |
 | legs flip at corners | the elbow's hinge is fixed to the body | let it turn with the arm |
 | pale when it comes near | the lamp keeps its strength | weaker as it comes |
+| pink and plastic under a ceiling | the lamp for the ceiling reaches its skin | take the skin out of that lamp (`lamps.leave_out`), one warm key of its own |
+| eyes glitter like noise | a relief in meters, made for a bigger eye | a fiftieth of it for an eye of 13 mm |
 | lags behind the film | still pictures were moved | a real body on a real path |
 | a scream nobody sees | the jaw is in shadow | wider jaw, one weak lamp from below for that second |
 
