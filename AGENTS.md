@@ -1,6 +1,6 @@
 # For any model that opens this folder
 
-This skill is plain text and plain Python. It needs no special product and no plug-in: a model that can write files and run a command can use all of it, and one that cannot still can use a good part. It was written for frontier models that are strong in 3D and in Blender, and it says what to do where one of them is weaker.
+This skill is plain text and plain Python. It needs no special product and no plug-in: a model that can write files and run a command can use all of it, and one that cannot still can use a good part. **It was written for frontier models that are strong in 3D and in Blender, and gives its best results with them.** Where one is weaker, it says what to do.
 
 `SKILL.md` is the front door. Read this page once, find your row in each table, then go there.
 

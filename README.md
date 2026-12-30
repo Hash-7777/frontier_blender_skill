@@ -4,8 +4,10 @@
 
 <p align="center"><b>Movie studio grade output. From one sentence. On the computer you already have.</b></p>
 
+<p align="center">Made for frontier models. <b>For the best results, run it with a frontier model</b>, the strongest one you have.</p>
+
 <p align="center">
-<a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#any-frontier-model">Any frontier model</a>
+<a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#made-for-frontier-models">Made for frontier models</a>
 </p>
 
 <br>
@@ -147,7 +149,7 @@ They are here to be read, never to be repeated: the skill remembers what a film 
 
 ## Start
 
-You need Blender 5 and an AI agent that can write files and run a command.
+You need Blender 5 and an AI agent that can write files and run a command. **For the best results, let it work with a frontier model.**
 
 1. Put this folder where your agent looks for skills, or tell it: *read `SKILL.md` in this folder and follow it.*
 2. Say what you want.
@@ -182,9 +184,11 @@ python3 $SKILL/scripts/look.py scenes/open.py 1,45,90
 
 What is saved there is spent where it shows: on more rounds with the critic.
 
-## Any frontier model
+## Made for frontier models
 
-Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions (how it reaches Blender, whether it sees pictures, how long a command may run, how much it can hold, whether it can start others) and gives it the way that fits. Strong eyes get the light, strong mathematics gets the clay, and a model that cannot see measures instead of guessing.
+This skill asks a lot: to build in three dimensions from words, to look at a picture and see what is wrong with it, and to hold a whole film in mind. Frontier models are strong at exactly that, so **use one for the best results.** Smaller models can use it too, but expect simpler work and more rounds.
+
+It belongs to none of them. Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions (how it reaches Blender, whether it sees pictures, how long a command may run, how much it can hold, whether it can start others) and gives it the way that fits. Strong eyes get the light, strong mathematics gets the clay, and a model that cannot see measures instead of guessing.
 
 ## What is inside
 
