@@ -14,15 +14,15 @@ Choose by what is understood in one second without sound: something is built, op
 import os, subprocess, sys
 def window(zoom, at): return f'crop=iw/{zoom}:ih/{zoom}:min(max(0\\,iw*{at[0]}-ow/2)\\,iw-ow):min(max(0\\,ih*{at[1]}-oh/2)\\,ih-oh)'
 def cut(film, parts, wide, rate, zoom=1.0, at=(.5, .5)):
-    """The moments as one stream: a little of the grain is taken off first, it would be most of the file."""
-    n = len(parts); join = ''.join(f'[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{v}[p{i}];' for i, (a, b, v) in enumerate(parts)) + ''.join(f'[p{i}]' for i in range(n)); return ['-i', film, '-filter_complex', f'{join}concat=n={n}:v=1,fps={rate},{window(zoom, at)},scale={wide}:-2:flags=lanczos,hqdn3d=1.5:1.2:3:3,format=yuv420p[v]', '-map', '[v]', '-an']
+    """The moments as one stream: the grain is taken off first, it would be most of the file; ten bits, or dark floors and skies fall into squares."""
+    n = len(parts); join = ''.join(f'[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{v}[p{i}];' for i, (a, b, v) in enumerate(parts)) + ''.join(f'[p{i}]' for i in range(n)); return ['-i', film, '-filter_complex', f'{join}concat=n={n}:v=1,fps={rate},{window(zoom, at)},scale={wide}:-2:flags=lanczos,hqdn3d=2.5:2:5:5,format=yuv420p10le[v]', '-map', '[v]', '-an']
 def clip(film, out, parts, wide=640, rate=0, most=500, still=None, zoom=1.0, play=1.0, at=(.5, .5)):
     """[kilobytes, seconds, quality number]"""
     from PIL import Image
     a, b = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', film], capture_output=True, text=True).stdout.strip().strip(',').split('/'); parts = [(x, y, v * play) for x, y, v in parts]; rate = rate or round(float(a) / float(b) * play, 3)
     first = min(p[0] for p in parts); lead = max(0.0, first - 1); near = [(round(a - lead, 3), round(b - lead, 3), v) for a, b, v in parts]; tmp = f'{out}.part.png'; os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     for q in (34, 38, 42, 46, 50, 54):
-        r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(lead), *cut(film, near, wide, rate, zoom, at), '-c:v', 'libsvtav1', '-preset', '5', '-crf', str(q), '-svtav1-params', 'tune=0:fast-decode=1', '-g', '300', '-loop', '0', '-f', 'avif', out + '.avif'], capture_output=True, text=True)
+        r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(lead), *cut(film, near, wide, rate, zoom, at), '-c:v', 'libsvtav1', '-preset', '4', '-crf', str(q), '-svtav1-params', 'tune=0', '-g', '300', '-loop', '0', '-f', 'avif', out + '.avif'], capture_output=True, text=True)
         if r.returncode: sys.exit('the clip could not be made: ' + r.stderr.strip()[-300:])
         size = os.path.getsize(out + '.avif') / 1000
         if size <= most: break
