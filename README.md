@@ -71,6 +71,20 @@ cd lantern && python3 $SKILL/scripts/game_asset.py make
 | **Any model, checked** | `game_asset.py check thing.glb` names every fault in a file, whoever made it |
 | **Bones, clips, wind, kits** | feet that do not slide, cycles that close, floors on which no wheel stumbles |
 
+### A place, not only a thing
+
+Roads, houses, plants and water come as builders, and every plant of a place shares one sheet of leaves. Leaves, bark, asphalt, brick and plaster are made of numbers. Water stains hang under the ledges because rain would leave them there, and fallen leaves lie where the wind would stop.
+
+### Never slower
+
+A game that got prettier and slower got worse. So every change is weighed:
+
+```
+python3 $SKILL/scripts/game_cost.py before.glb after.glb          what got heavier; stops when something did
+python3 $SKILL/scripts/game_cost.py frames before.txt after.txt   the usual frame, the slowest in a hundred, the stutters
+python3 $SKILL/scripts/game_look.py shot.png marked.png           what gives a screenshot away, and the cure
+```
+
 <br>
 
 ## Effects
@@ -128,8 +142,8 @@ Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions 
 ```
 SKILL.md        the front door: two roads, twelve laws
 AGENTS.md       the same skill for every model
-blender/        the kit: light, lens, matter, clay, physics, people, water, fire, effects, game
-scripts/        clock, draft, render, sound, voice, checks, delivery, game assets, effect sheets
+blender/        the kit: light, lens, matter, clay, physics, people, water, fire, effects, plants, places, game
+scripts/        clock, draft, render, sound, voice, checks, delivery, game assets, surfaces, costs, effect sheets
 guides/         craft for both roads, movie, game: every guide is one step
 showcase/       finished clips and their source
 template/       the film and the asset every new work begins with

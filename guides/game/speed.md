@@ -1,5 +1,7 @@
 # When it is slow
 
+**A game that already runs:** `running.md` first. The price of a file or a whole place: `python3 $SKILL/scripts/game_cost.py place.glb web`; two files, and it says what got heavier.
+
 **Measure first.** Is it the processor or the chip? Draw at half the size: if it gets quicker, the chip is painting too much. If not, it is draw calls, physics or the game itself.
 
 | Slow because of | See it | Then |

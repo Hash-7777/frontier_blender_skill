@@ -1,5 +1,5 @@
 # Made by Seif Hashish.
-"""LANTERN: the thing the games road starts with, lit, in the old house. The same model that becomes 1,787 triangles for a game, here with every
+"""LANTERN: the thing the games road starts with, lit, in the old house. The same model that becomes 1,866 triangles for a game, here with every
 screw. Needs the pictures of the old house once: python3 scripts/old_pictures.py wood cache/old, then damask. Draw it: ENGINE=cycles, one still."""
 import os, sys; sys.path.insert(0, os.environ['KIT']); sys.path.insert(0, os.path.join(os.path.dirname(os.environ['KIT']), 'template', 'asset'))
 from bl_kit import *

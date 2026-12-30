@@ -13,17 +13,12 @@
 - Scatter by rules: not on slopes over 35 degrees, not on paths, thicker near water, larger ones farther apart. A distance that no two may come under looks natural, pure chance makes heaps.
 - Pieces of a field in cells of 16 to 32 m, so that what is behind the player is left out at once.
 
-## Plants
+## What grows, what is built
 
-- A tree: trunk and large branches as mesh, 6 to 8 sides; leaves as cards with a small bend, four to eight on a picture. Cards point outward from a ball in the middle of the crown and take their shading from it, or they flicker like paper.
-- Cut the cards close to the leaves. Empty corners are painted as well.
-- Cut out, not see-through: clear leaves cannot be sorted.
-- `wind(o)`, far copies, then two crossed cards.
+Plants: `plants.md`. Roads, walls, houses, water: `streets.md`. A screenshot that looks wrong: `faults.md`.
 
-## Ground
-
-- One mesh in squares of 64 or 128 steps, finer near the player. A net of 1 m is enough for hills; stones and roots are things.
-- Paint with four grounds in the vertex colors: grass, soil, rock, sand. Rock by steepness, sand near water, snow by height.
+- The ground is one mesh in squares of 64 or 128 steps, finer near the player. A net of 1 m is enough for hills; stones and roots are things.
+- Paint it with four grounds in the vertex colors: grass, soil, rock, sand. Rock by steepness, sand near water, snow by height.
 - Edges of roads and lakes hide under grass.
 
 ## Memory

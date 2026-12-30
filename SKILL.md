@@ -24,6 +24,8 @@ python3 $SKILL/scripts/doctor.py                    what is on this computer, an
 |---|---|---|
 | a film, teaser, animation, title, loop, a picture | **Movie** | `python3 $SKILL/scripts/new_film.py my-film` and `guides/movie/road.md` |
 | a model, character, kit, plant, effect for a game or the web | **Game** | `python3 $SKILL/scripts/game_asset.py new my-asset` and `guides/game/road.md` |
+| "make my game look better", "it got slow" | **Game** | `guides/game/running.md` before anything is touched: **no change may make it slower** |
+| "what is wrong with this screenshot?" | **Game** | `python3 $SKILL/scripts/game_look.py shot.png marked.png` and `guides/game/faults.md` |
 | "is this model any good?", "make it lighter" | **Game** | `python3 $SKILL/scripts/game_asset.py check file.glb prop` |
 | a trailer for a game | both | the asset first; its full model plays in the film |
 
@@ -77,7 +79,7 @@ machine -> gray box -> full model -> light model -> net and maps -> far copies -
 | 4 **Far copies** | `guides/game/lods.md` | each has a measured distance |
 | 5 **Weight and colliders** | `guides/game/physics.md` | it stands, falls and rests |
 | 6 **Bones, clips, wind** | `guides/game/rigs.md` | cycles close, feet do not slide, four bones a point |
-| 7 **Places, effects** | `guides/game/worlds.md`, `guides/game/effects.md` | the price of the whole view is known |
+| 7 **Places, plants, effects** | `guides/game/worlds.md`, `guides/game/streets.md`, `guides/game/plants.md`, `guides/game/effects.md` | `game_cost.py` knows the price of the whole view, and it did not rise |
 | 8 **File** | `guides/game/export.md` | the report says *the same* and *no faults* |
 
 ## Twelve laws
@@ -121,12 +123,12 @@ They hold for both roads, every model and every budget.
 
 | | |
 |---|---|
-| `blender/` | the kit: light, lens, matter, physics, clay, people, water, fire, effects, game |
-| `scripts/` | film clock, draft, render, sound, voice, checks, delivery; `game_asset.py`, `flipbook.py`, `self_test.py` |
+| `blender/` | the kit: light, lens, matter, physics, clay, people, water, fire, effects, plants, places, game |
+| `scripts/` | film clock, draft, render, sound, voice, checks, delivery; `game_asset.py`, `game_cost.py`, `game_look.py`, `tiles.py`, `flipbook.py`, `self_test.py` |
 | `guides/craft/` | shapes, surfaces, light, things, matching a picture, the critic, traps |
 | `guides/movie/` | from the idea to the day it is posted |
 | `guides/game/` | from the budget to the file |
-| `showcase/` | seven finished clips with their whole source: read the one nearest in technique, never start from it |
+| `showcase/` | seven finished scenes with their whole source: read the one nearest in technique, never start from it |
 | `template/` | what `new_film.py` and `game_asset.py new` copy |
 
 Something behaves oddly? `python3 $SKILL/scripts/self_test.py` holds the kit against known answers in under a minute.
