@@ -1,4 +1,4 @@
-<p align="center"><a href="https://www.instagram.com/reel/DhlhVkWzeFH/"><picture><source type="image/avif" srcset="assets/film/teaser.avif"><img src="assets/film/teaser.webp" alt="Moments of DON'T TYPE IT, a horror film made with this skill: a horned creature leans into the lens and turns to clay and then to lines, a door opens on a night sea, a giant wave breaks, a face is carved out of clay, doors lead from a calm sea to a meadow, a street and an explosion, and the name Frontier Blender Skill appears. Click to watch the film" width="100%"></picture></a></p>
+<p align="center"><a href="https://www.instagram.com/reel/DhlhVkWzeFH/"><picture><source type="image/avif" srcset="assets/film/teaser.avif"><img src="assets/film/teaser.webp" alt="Two scenes of DON'T TYPE IT, a horror film made with this skill: a creature is built step by step out of clay, shape, horns, teeth, spine, legs, skin and light, and a giant wave swallows a lighthouse at night. Click to watch the film on Instagram" width="100%"></picture></a></p>
 
 <h1 align="center">Frontier Blender Skill</h1>
 
@@ -7,7 +7,7 @@
 <p align="center">Made for frontier models. <b>For the best results, run it with a frontier model</b>, the strongest one you have.</p>
 
 <p align="center">
-<a href="https://www.instagram.com/reel/DhlhVkWzeFH/"><b>Watch the film</b></a> &nbsp;·&nbsp; <a href="#dont-type-it">How it looks</a> &nbsp;·&nbsp; <a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#made-for-frontier-models">Made for frontier models</a>
+<a href="https://www.instagram.com/reel/DhlhVkWzeFH/"><b>Watch the film on Instagram</b></a> &nbsp;·&nbsp; <a href="#dont-type-it">How it looks</a> &nbsp;·&nbsp; <a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#made-for-frontier-models">Made for frontier models</a>
 </p>
 
 <br>
@@ -26,11 +26,11 @@ The picture above. No photograph, no scan, no downloaded model: shape, rust, woo
 
 ## DON'T TYPE IT
 
-Three minutes of horror, made with this skill. Somebody types *a hallway*, and the house begins to build itself. Every picture was built and drawn in Blender, from scratch, on one laptop with 8 GB. **[Watch the whole film, 3 minutes, with sound.](https://www.instagram.com/reel/DhlhVkWzeFH/)**
+Three minutes of horror, made with this skill. Somebody types *a hallway*, and the house begins to build itself. Every picture was built and drawn in Blender, from scratch, on one laptop with 8 GB. **[Watch the whole film on Instagram, 3 minutes, with sound.](https://www.instagram.com/reel/DhlhVkWzeFH/)**
 
 <table>
 <tr>
-<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/clay.avif"><img src="assets/film/clay.webp" alt="A smooth egg of clay becomes a face with horns and long teeth, then gets skin, blood and light" width="100%"></picture><br><b>Carved out of clay.</b> A face, horns, teeth, eight legs, then skin, scars and light.</td>
+<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/tv.avif"><img src="assets/film/tv.webp" alt="An old television in a dark room shows snow, then the man who is watching it, seen from behind, and then long legs that come down from the ceiling above him" width="100%"></picture><br><b>The television sees it first.</b> Snow, then you, from behind. Then the thing above you.</td>
 <td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/house.avif"><img src="assets/film/house.webp" alt="White lines of doors stand in the dark, then wood, floor and lamps fall into place and a long old hallway is there" width="100%"></picture><br><b>A house that builds itself.</b> Lines first, then wood, floor and lamps, while somebody is already walking in.</td>
 </tr>
 <tr>
