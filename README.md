@@ -1,4 +1,4 @@
-<p align="center"><picture><source type="image/avif" srcset="assets/film/teaser.avif"><img src="assets/film/teaser.webp" alt="Moments of DON'T TYPE IT, a horror film made with this skill: a horned creature leans into the lens and turns to clay and then to lines, a door opens on a night sea, a giant wave breaks, a face is carved out of clay, doors lead from a calm sea to a meadow, a street and an explosion, and the name Frontier Blender Skill appears" width="100%"></picture></p>
+<p align="center"><a href="https://www.instagram.com/reel/DhlhVkWzeFH/"><picture><source type="image/avif" srcset="assets/film/teaser.avif"><img src="assets/film/teaser.webp" alt="Moments of DON'T TYPE IT, a horror film made with this skill: a horned creature leans into the lens and turns to clay and then to lines, a door opens on a night sea, a giant wave breaks, a face is carved out of clay, doors lead from a calm sea to a meadow, a street and an explosion, and the name Frontier Blender Skill appears. Click to watch the film" width="100%"></picture></a></p>
 
 <h1 align="center">Frontier Blender Skill</h1>
 
@@ -7,7 +7,7 @@
 <p align="center">Made for frontier models. <b>For the best results, run it with a frontier model</b>, the strongest one you have.</p>
 
 <p align="center">
-<a href="#dont-type-it">The horror film</a> &nbsp;·&nbsp; <a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#made-for-frontier-models">Made for frontier models</a>
+<a href="https://www.instagram.com/reel/DhlhVkWzeFH/"><b>Watch the film</b></a> &nbsp;·&nbsp; <a href="#dont-type-it">How it looks</a> &nbsp;·&nbsp; <a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#made-for-frontier-models">Made for frontier models</a>
 </p>
 
 <br>
@@ -26,7 +26,7 @@ The picture above. No photograph, no scan, no downloaded model: shape, rust, woo
 
 ## DON'T TYPE IT
 
-Three minutes of horror, made with this skill. Somebody types *a hallway*, and the house begins to build itself. Every picture was built and drawn in Blender, from scratch, on one laptop with 8 GB.
+Three minutes of horror, made with this skill. Somebody types *a hallway*, and the house begins to build itself. Every picture was built and drawn in Blender, from scratch, on one laptop with 8 GB. **[Watch the whole film, 3 minutes, with sound.](https://www.instagram.com/reel/DhlhVkWzeFH/)**
 
 <table>
 <tr>
