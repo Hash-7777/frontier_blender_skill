@@ -43,6 +43,9 @@ Materials, light, lettering, in that order. Never effects.
 | a glowing cloud near the lens | a helper lamp lights the haze | its volume factor to 0 |
 | quick turns stutter | sharp pictures | smear along the turn |
 | empty pictures in a move | the lens is inside a wall | measure the smallest distance on its way |
+| a wall in the turn of the lens is empty | nobody planned what the lens passes | where it turns, something stands: a shelf, a lamp, a framed picture |
+| a tool of yours is right here and wrong there | it was only tried at one size | try it at a tenth of the size before it goes into another film |
+| a check reports flashes and you see none | fast small things on a pattern count as light | look at the pictures of that second first, then decide. A check that shouts is asked, not obeyed |
 | the far copy of an asset is splinters | thin wires were collapsed | drop small parts whole (`game.drop_small`) |
 
 ## A second pair of eyes

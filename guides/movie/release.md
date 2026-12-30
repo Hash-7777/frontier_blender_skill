@@ -62,7 +62,7 @@ Only the first two lines are seen before "more". They do all the work.
 1. **The hook again, as a sentence,** and what this is, for somebody who has never heard of it.
 2. **The link,** written out in full, in the third line at the latest.
 3. What is new, in short lines, each one something a person can do now.
-4. What it always did. What it costs **and what somebody must already have**. How the film was made: the machine, the hours. True numbers from the render, not from memory.
+4. What it always did. What it costs **and what somebody must already have**. How the film was made: the machine, the hours. True numbers from the render, not from memory, and only the hours of **this** film: a count over a whole conversation holds other work too.
 5. Chapters (`post_check.py starts` gives the cuts). Names that make curious and do not give the ending away.
 6. One request, once: a star, a follow, a question. Then who made it, and everybody whose work is in it.
 7. Three to five hashtags at the very end. A site shows three of them near the title and ignores all when there are more than sixty.
@@ -90,6 +90,14 @@ Every site gets its own text. The same one everywhere reads like an advertisemen
 - At most five hashtags on a caption, all true: two for the craft, two for the subject, one for the community. More than five may be cut or refused.
 - Short lines and empty lines between them. People read captions with the thumb.
 - **The first comment** is yours, pinned: the hidden detail again, or the link with one sentence on how to begin.
+
+## Moving pictures for a page
+
+A page with six small loops shows more than a page with one link. `scripts/page_clips.py` cuts them from the finished film: silent, 3 to 7 seconds, 70 to 400 KB, a still beside each.
+
+- **On top one of 15 seconds that tells the whole story:** the wish that is typed, what it builds, the danger, the change, the name. Below it pairs, each with one sentence.
+- A moment earns its place if it is understood in one second without sound. Something is built, opened, changed. A turn of the head is a gray smear there, a sudden scream has no place on a page.
+- What is over too soon runs at half speed (`@.5`). What is dark or far is cut closer (`zoom=1.4`). Lay every clip out as a sheet and look for labels that belong to the moment before.
 
 ## Short pieces of the same film
 

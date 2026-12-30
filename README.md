@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.webp" width="100%" alt="An old red lantern burning on a wooden table in front of dark printed wallpaper"></p>
+<p align="center"><picture><source type="image/avif" srcset="assets/film/teaser.avif"><img src="assets/film/teaser.webp" alt="Moments of DON'T TYPE IT, a horror film made with this skill: somebody types the words a hallway, a hallway builds itself, a door opens on a night sea, a giant wave stands behind a lighthouse, a horned creature turns to clay and then to lines, the pieces come together as a bright room, and a last door carries the name Frontier Blender Skill" width="100%"></picture></p>
 
 <h1 align="center">Frontier Blender Skill</h1>
 
@@ -7,7 +7,7 @@
 <p align="center">Made for frontier models. <b>For the best results, run it with a frontier model</b>, the strongest one you have.</p>
 
 <p align="center">
-<a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#made-for-frontier-models">Made for frontier models</a>
+<a href="#dont-type-it">The horror film</a> &nbsp;·&nbsp; <a href="#the-movie-road">Films</a> &nbsp;·&nbsp; <a href="#the-game-road">Game assets</a> &nbsp;·&nbsp; <a href="#effects">Effects</a> &nbsp;·&nbsp; <a href="#start">Start</a> &nbsp;·&nbsp; <a href="#made-for-frontier-models">Made for frontier models</a>
 </p>
 
 <br>
@@ -18,7 +18,32 @@ This folder is what turns an agent into the whole studio: the kit, the eye, the 
 
 > *"An old lantern burns on a table in a house nobody has lived in for years."*
 
+<p align="center"><img src="assets/hero.webp" width="100%" alt="An old red lantern burning on a wooden table in front of dark printed wallpaper"></p>
+
 The picture above. No photograph, no scan, no downloaded model: shape, rust, wood, wallpaper and dust are made of numbers, and the picture was drawn in 28 seconds on a laptop with 8 GB.
+
+<br>
+
+## DON'T TYPE IT
+
+Three minutes of horror, made with this skill. Somebody types *a hallway*, and the house begins to build itself. Every picture was built and drawn in Blender, from scratch, on one laptop with 8 GB.
+
+<table>
+<tr>
+<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/clay.avif"><img src="assets/film/clay.webp" alt="A smooth egg of clay becomes a face with horns and long teeth, then gets skin, blood and light" width="100%"></picture><br><b>Carved out of clay.</b> A face, horns, teeth, eight legs, then skin, scars and light.</td>
+<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/house.avif"><img src="assets/film/house.webp" alt="White lines of doors stand in the dark, then wood, floor and lamps fall into place and a long old hallway is there" width="100%"></picture><br><b>A house that builds itself.</b> Lines first, then wood, floor and lamps, while somebody is already walking in.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/sea.avif"><img src="assets/film/sea.webp" alt="A door of the house opens on a pier at night with a lighthouse, then a giant wave stands behind it and breaks" width="100%"></picture><br><b>Water that breaks.</b> A door opens on the sea. The sea leaves. Then it comes back.</td>
+<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/matter.avif"><img src="assets/film/matter.webp" alt="A creature reaches for the lens and turns to plain clay, the hallway around it turns to white lines, and the camera leaves the house from above" width="100%"></picture><br><b>Film, clay, lines.</b> One flight through three kinds of matter, from inside the house to high above it.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/doors.avif"><img src="assets/film/doors.webp" alt="A walk through one door after another: a calm sea with the word water, a meadow with the word wind made of leaves, streets of several countries, a dark hall with a creature" width="100%"></picture><br><b>A world behind every door.</b> Water, wind, streets, creatures. One walk, and the next place already shows in the opening.</td>
+<td width="50%" valign="top"><picture><source type="image/avif" srcset="assets/film/heal.avif"><img src="assets/film/heal.webp" alt="Broken pieces come together as a small clay room, then two eyes open in the same room, bright, with a garden outside the window" width="100%"></picture><br><b>And a quiet morning.</b> The pieces come home, two eyes open, and everything is all right again.</td>
+</tr>
+</table>
+
+The orchestra and the roar of the water are made by scripts in this folder, too. And what went wrong in this film, and how it was mended, now stands in the guides.
 
 <br>
 
@@ -219,7 +244,7 @@ It belongs to none of them. Plain text, plain Python, no plug-in. `AGENTS.md` as
 SKILL.md        the front door: ask, pick, walk one road, look again
 AGENTS.md       the same skill for every model
 blender/        the kit: light, lens, matter, clay, physics, people, water, wind, light, dirt, fire, effects, plants, streets, game
-scripts/        the picker, one-sheet look, clock, draft, render, live bar, sound, orchestra, voice, grade, checks, game assets, surfaces, costs, effect sheets
+scripts/        the picker, one-sheet look, clock, draft, render, live bar, sound, orchestra, voice, grade, checks, clips for a page, game assets, surfaces, costs, effect sheets
 guides/         the questions, then craft for both roads, movie, game: every guide is one step
 showcase/       finished clips and their source
 template/       the film and the asset every new work begins with

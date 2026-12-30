@@ -58,6 +58,9 @@ def sound():
 
 def night():
     import tempfile, json, time, shutil, numpy as np; from PIL import Image; sys.path.insert(0, HERE); import film_bar as B, room as M, render_film as F; home = os.getcwd()
+    import page_clips as C
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:r=24:d=4', '-pix_fmt', 'yuv420p', d + '/f.mp4'], check=True); k, t, q = C.clip(d + '/f.mp4', d + '/page/c', [(1.0, 1.5, 1.0), (2.0, 2.5, .5)], 320, 20, 400); w = Image.open(d + '/page/c.webp').size; n = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=duration', '-of', 'csv=p=0', d + '/page/c.avif'], capture_output=True, text=True).stdout.split(); ok('a clip for a page has its length, its size and its still', t == 1.5 and 0 < k <= 400 and w == (320, 180) and any(abs(float(x) - 1.5) < .11 for x in n if x != 'N/A'), f'{k} KB, {t} s, {w}, {n}')
     with tempfile.TemporaryDirectory() as d:
         try:
             os.chdir(d); now = time.time(); g = np.random.default_rng(1); [os.makedirs(q) for q in ('a', 'b', 'out', 'sound', 'frames/full/one', 'frames/full/two')]
