@@ -1,7 +1,7 @@
 ---
 name: frontier-blender-skill
 description: Makes finished 3D work in Blender from one sentence, by writing code, looking at the pictures and correcting them. Two roads. MOVIE - teasers, trailers, launch films, product films, title sequences, creatures, title cards, loops and motion graphics with story, light, sound, voice and a checked master. GAME - game-ready props, characters, building kits, streets of any country, trees and plants, vehicles, effects and sprite sheets with light meshes, baked maps, far copies, colliders, weights and a measured report. Use whenever someone asks for a video, an animation, a 3D model, a render, a scene, a place, a creature, a game asset, an effect, or wants an existing model checked, lightened, unwrapped, baked or exported.
-license: MIT, with credit to Seif Hashish (LICENSE)
+license: MIT
 metadata:
   author: Seif Hashish
   version: 1.0.0

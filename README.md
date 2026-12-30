@@ -176,7 +176,7 @@ template/       the film and the asset every new work begins with
 
 ## License
 
-[MIT, with credit](LICENSE). Use it for anything, paid work included. One condition: whoever uses it, anywhere, names its creator in the credits:
+[MIT](LICENSE), copyright (c) 2026 Seif Hashish. Use it for anything, paid work included. Every copy of the skill keeps that notice. And whatever you make with it, please name its creator in the credits:
 
 ```
 Made with the Frontier Blender Skill by Seif Hashish
