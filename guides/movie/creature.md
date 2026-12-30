@@ -90,3 +90,4 @@ Real throats, never computed tones: see `sound.md`, "Voices of things that never
 | a scream nobody sees | the jaw is in shadow | wider jaw, one weak lamp from below for that second |
 
 **Keep the history.** Save every approved state. Four portraits with the same lens and light are the best proof of the work, and a second film for nothing.
+- **It stands up in the dark.** A thin body that rises in full light is a stick man. Let the lamp die as it rises: an outline against a lit wall behind it, a wet edge, two pale eyes. The lamp comes back a quarter of a second before it strikes.

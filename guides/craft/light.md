@@ -18,6 +18,8 @@ A sun of 5 degrees is a twentieth as strong as at noon and deep orange, because 
 
 ## Ray by ray
 
+**At night** `daylight.night(up, turn)` gives a moon, clouds it lights from behind and a cold hard light. Then: no lamp that shows in the water or on wet ground (`visible_glossy = False`), and nothing that only stands for a light may throw a shadow. A model of a moon once kept a whole pier in the dark for days.
+
 **In a film** the true engine (`ENGINE=cycles`, `guides/movie/night.md`) brings what no trick does: red light from a red wall, soft dark in corners, the sky in a wet road. Start with the quick engine, and give the true one the shots that live from light.
 
 **In a game** the same rays are followed once, at your desk:

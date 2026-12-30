@@ -9,6 +9,15 @@ A first ending had a night sky, a drawn house and large keys at sunset. Rich, co
 - **The last line answers the title,** in the same place the title stood.
 - **Then stop.** The attack is cut off together with the picture. The silence after it is the scare, or the smile.
 
+## Many places in one walk
+
+To show what a thing can do, do not list it: open a door on each part.
+
+- **No cut.** Each place is its own scene with the same lens, the same two-second walk (`doors.walk`) and the same door at the same spot. The next one is drawn a few pictures early and shows through the opening (`doors.masks`, `scripts/through.py`). Nothing heavy is ever loaded twice, and one place can be drawn again alone.
+- **The word lives in the place.** Water falls and splashes, wind is made of leaves and blows away, fire is glowing coal, weight lands letter by letter and is then smashed. A gold word in front of a picture says nothing.
+- **One bar of the music for each.** The thing in the place happens on its beat. For a fall, choose the height and let physics do the rest: h = 4.905 × seconds².
+- **Look at the handover** in five pictures around the step through the door, not in one each quarter second.
+
 ## Letters
 
 - They belong to the house as well. A clean modern face looked pasted on; an old poster face, tall, thick and thin, sat in the wall. Set the name in three faces on the film's own wall and let the person choose.

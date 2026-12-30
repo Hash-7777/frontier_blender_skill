@@ -3,6 +3,7 @@
 
   daylight(up, turn)              blue air, clouds that drift, haze at the horizon, a warm sun. up: degrees above the horizon, turn: degrees from +X towards +Y
   sea(broke, clock)               a sheltered water: long swell, cat's-paws, and where something broke through a mound, rings, and foam that spreads and tears
+  night(up, turn)                 a moon with a real disc, clouds it lights from behind, few stars, a cold hard light
   bounce(at, size, power)         the light a bright ground throws up under a thing that is above it; seen in nothing
 
 A low sun (6 to 15 degrees) from the side does more for a picture than any lamp: it draws every edge, warms one side and leaves the sky to cool the other.
@@ -36,6 +37,23 @@ def daylight(up=11, turn=205, sun=3.6, strength=.15, warm=(1, .76, .52), clouds=
     if clouds > 0: g = lay(g, C(1.05, 1.0, .98), veil * min(1, clouds)); g = lay(g, heaps, cover * .94)
     g = lay(g, C(.98, .82, .70), (Z.max(0.0) * -13).exp() * .55); g = lay(g, C(3.2, 2.2, 1.3), to ** 60 * .55 + to ** 9 * .10); l.new(g, n['Background'].inputs[0]); n['Background'].inputs[1].default_value = strength
     d = bpy.data.lights.new('sun', 'SUN'); d.energy = sun; d.color = warm; d.angle = math.radians(.6); o = link(bpy.data.objects.new('sun', d)); o.rotation_euler = (-S).to_track_quat('-Z', 'Y').to_euler(); return o
+
+
+def night(up=26, turn=70, moon=3.0, clouds=1.0, strength=1.0, seed=0.0, wind=.006, tint=(.60, .74, 1.0)):
+    """The moon is part of the sky, so it can never throw a shadow itself. clouds: 0 clear, 1 torn, 1.6 nearly shut. Water and wet ground need no lamp under it: they mirror it. Gives the moon's light."""
+    w = bpy.data.worlds.new('night'); s = bpy.context.scene; s.world = w; w.use_nodes = True; T = w.node_tree; n, l = T.nodes, T.links; c = n.new('ShaderNodeTexCoord'); q = n.new('ShaderNodeSeparateXYZ'); l.new(c.outputs['Generated'], q.inputs[0]); X, Y, Z = (N(T, o) for o in q.outputs); e, a = math.radians(up), math.radians(turn); S = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))
+    tm = n.new('ShaderNodeValue'); drift = N(T, tm.outputs[0]); bake(tm.outputs[0], 'default_value', lambda f: sec(f) * wind); k = Z.max(0.0) + .16; near = X * S.x + Y * S.y + Z * S.z - 1; wide, halo = (near * 7).exp(), (near * 42).exp(); x, y = X / k + drift, Y / k + drift * .4; tx, ty = x * -1 + drift + S.x / (S.z + .16), y * -1 + drift * .4 + S.y / (S.z + .16); far = (tx * tx + ty * ty + .02) ** .5
+    def noise(x, y, scale, detail, rough, warp, z=0.0):
+        v = n.new('ShaderNodeCombineXYZ'); l.new(x.sock, v.inputs[0]); l.new(y.sock, v.inputs[1]); l.new(z.sock, v.inputs[2]) if isinstance(z, N) else setattr(v.inputs[2], 'default_value', z); f = n.new('ShaderNodeTexNoise')
+        for name, u in (('Scale', scale), ('Detail', detail), ('Roughness', rough), ('Distortion', warp)): f.inputs[name].default_value = u
+        l.new(v.outputs[0], f.inputs['Vector']); return N(T, f.outputs[0])
+    heap = lambda dx, dy: noise(x + dx, y + dy, 1, 7, .56, .35, seed + 3.1) * .72 + noise(x + dx, y + dy, 2.9, 6, .60, .25, seed + 7.7) * .28; here, there = heap(X * 0, X * 0), heap(tx / far * .10, ty / far * .10); lo = .40 + (1 - clouds) * .11; den = here.step(lo, lo + .20) * Z.step(-.02, .05) * (1 if clouds > 0 else 0); den = den * den * (den * -2 + 3); core = here.step(lo + .10, lo + .34); lit = ((here - there) * 3.4 + .42).max(0.0).min(1.0)          # less cloud toward the moon than here: its light comes in
+    clear = wide * .050 + halo * .16 + .016; cloud = lit * lit * (wide * .20 + halo * .42 + .012) * (1 - core * .72) + (1 - den) * den * 4 * (halo * .75 + wide * .06) + .0065; low = (Z.max(0.0) * -9).exp(); v = clear * (1 - den) + cloud * den; v = v * (1 - low * .8) + low * (wide * .075 + .020)
+    star = noise(X, Y, 520, 0, .5, 0, Z).step(.84, .92) * noise(X, Y, 3, 3, .6, 0, Z).step(.35, .70) * (1 - den) * Z.step(.06, .45); disc = near.step(-.000170, -.000140) * (.72 + noise(X, Y, 190, 5, .6, .4, Z).step(.30, .70) * .28) * (1 - core * .85); v = v + star * .32
+    def lay(under, over, how):
+        m = n.new('ShaderNodeMix'); m.data_type = 'RGBA'; m.clamp_factor = True; l.new(how.sock, m.inputs[0]); [l.new(u, m.inputs[i]) if not isinstance(u, tuple) else setattr(m.inputs[i], 'default_value', (*u, 1)) for i, u in ((6, under), (7, over))]; return m.outputs[2]
+    g = lay((.107, .238, .479), (.397, .502, .610), (wide * .9 + halo).min(1.0) * .85); g = lay(g, (.694, .658, .565), halo.min(1.0) * .55); g = lay(g, (.150, .246, .314), low * .5); g = lay(g, (1.0, .96, .88), disc); l.new(g, n['Background'].inputs[0]); l.new((v * 5.0 * strength + disc * 5.5 * strength).sock, n['Background'].inputs[1])
+    d = bpy.data.lights.new('moon', 'SUN'); d.energy = moon; d.color = tint; d.angle = math.radians(.6); o = link(bpy.data.objects.new('moon', d)); o.rotation_euler = (-S).to_track_quat('-Z', 'Y').to_euler(); return o
 
 
 def bounce(at, size=(4.5, 2.4), power=70, color=(1, .90, .78), parent=None):

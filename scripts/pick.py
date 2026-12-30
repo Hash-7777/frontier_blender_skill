@@ -18,6 +18,7 @@ TOPICS = dict(
     crowd=('movie', 2, 'people, faces, many of them', ['movie/people'], ['sculpt'], [], ''),
     house=('movie', 2, 'old rooms, wood, wallpaper, lamps', ['craft/real'], ['oldwood', 'lamps'], ['old_pictures.py'], 'lantern'),
     change=('movie', 3, 'one thing becomes another; worlds build themselves', ['movie/changes'], ['change', 'looks'], [], 'paper'),
+    doors=('movie', 3, 'through a door into another place, no cut', ['movie/ending'], ['doors'], ['through.py'], ''),
     motion=('both', 3, 'weight, falls, swings, camera moves', ['movie/motion'], ['physics', 'alive'], [], 'watch'),
     fire=('movie', 3, 'blasts, flames, smoke', ['game/effects'], ['fire', 'effect'], ['flipbook.py'], ''),
     letters=('movie', 4, 'titles, end cards, credits', ['movie/ending'], ['matter'], [], 'neon'),
@@ -44,7 +45,7 @@ TOPICS = dict(
     speed=('game', 7, 'it got slow; what a picture costs', ['game/running', 'game/speed'], [], ['game_cost.py'], ''),
     faults=('game', 1, 'what is wrong with this screenshot', ['game/faults'], [], ['game_look.py'], ''),
     export=('game', 8, 'the file, read back', ['game/export'], ['game'], ['game_asset.py'], ''))
-SAME = dict(film='movie', video='movie', teaser='movie', asset='game', model='prop', object='prop', monster='creature', animal='creature', tree='plants', trees='plants', leaves='plants', flowers='plants', grass='plants', sea='water', rain='water', ocean='water', river='water', city='street', town='street', egypt='street', house='house', room='house', hall='house', title='letters', credits='letters', text='letters', music='sound', slow='speed', fps='speed', performance='speed', ugly='faults', smoke='fire', explosion='fire', sun='light', fog='light', rays='light', grade='color', rust='dirt', decals='dirt', edges='dirt', car='shapes', product='brand', logo='brand', walk='person', level='world', kit='world', map='world', character='bones', animation='motion')
+SAME = dict(moon='light', portal='doors', door='doors', film='movie', video='movie', teaser='movie', asset='game', model='prop', object='prop', monster='creature', animal='creature', tree='plants', trees='plants', leaves='plants', flowers='plants', grass='plants', sea='water', rain='water', ocean='water', river='water', city='street', town='street', egypt='street', house='house', room='house', hall='house', title='letters', credits='letters', text='letters', music='sound', slow='speed', fps='speed', performance='speed', ugly='faults', smoke='fire', explosion='fire', sun='light', fog='light', rays='light', grade='color', rust='dirt', decals='dirt', edges='dirt', car='shapes', product='brand', logo='brand', walk='person', level='world', kit='world', map='world', character='bones', animation='motion')
 words = lambda t: len(re.findall(r'\S+', t))
 def page(p):
     p = p.replace('.md', ''); p = p.split('guides/')[-1]; q = [os.path.join(TOP, 'guides', p + '.md')] + [os.path.join(TOP, 'guides', d, p + '.md') for d in ('craft', 'movie', 'game')]; f = next((x for x in q if os.path.exists(x)), None); f or sys.exit(f'no page "{p}"'); return f, open(f).read()

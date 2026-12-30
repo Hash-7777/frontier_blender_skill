@@ -70,7 +70,7 @@ RES=640x360 SPP=8   a look                             RES=1920x1080 SPP=16   fo
 | `alive`: `tempo([(1, 1.3), (30, .2), (60, 1.1)], 1)` `spring` `play` `phone` `pull` | time that runs fast and slow; loose parts that lag; a shape with every point given; a hand-held lens; moving focus |
 | `change`: `front = turn_into([cup], [bell], 12, 60)` | one thing becomes another, plate by plate |
 | `looks`: `look_as('lines')`, or `LOOK=lines` when drawing | the same shot in lines, print, clay or heat |
-| `daylight`: `daylight(11, 205)` `sea((0, 4), clock)` `bounce(at)` | sun, air and clouds; water with foam where something broke through; light from the ground |
+| `daylight`: `daylight(11, 205)` `night(26, 70)` `sea((0, 4), clock)` `bounce(at)` | sun, air and clouds; a moon and the clouds it lights; water with foam where something broke through; light from the ground |
 | `matter`: `lacquer` `pane` `tarmac` `brushed` `through` `under` `air` `form` `skinned` `badge` | paint, a sheet of glass, road, brushed metal, thin and waxy things, distance, soft blocks and skins, a mark as a badge |
 | `water`: `spray(crown(place), clock, wet())` `beads(rows, clock, clear())` `away` | drops by the hundred thousand; real clear ones near the lens (`ENGINE=cycles`) |
 | `fire`: `fire(place, moment, 'sim/blast')` `firelight` `puffs` `scraps` | a solved fireball at any speed, its light, smoke left behind, what it throws (`ENGINE=cycles`) |
@@ -98,6 +98,7 @@ RES=640x360 SPP=8   a look                             RES=1920x1080 SPP=16   fo
 |---|---|
 | `light.hour(16.6, lat, day, north)` `light.bake_light` `light.into_corners` `light.wear` | the sun of an hour and a place; light followed ray by ray and kept |
 | `breeze.Wind(speed, way, gusts, loop)` `.blow` `.adrift` `.shader` | gusts, leaves in the air |
+| `doors.walk(t, sec, long)` `.opening(lo, hi)` `.masks(frames, path)` | through a door into another place, no cut |
 | `waves.Water(wind, reach, way, deep, loop)` `.sheet` `.afloat` `.ride` `.at` `.shader`, `waves.rings` | water by its wind, boats on it, drops |
 | `dirt.dirty(thing, dust, rain, mud, wear, damp, moss)` | dirt on any material |
 | `edges.Edges(sheet)` `.wear` `.inner` `.joint` `.mesh` | chips, rubbed paint, dirt lines |
