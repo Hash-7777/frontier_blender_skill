@@ -15,7 +15,7 @@ rigs   a walk of known speed, a cycle that closes and one that does not, five bo
 film   the draft engine draws, clay becomes a closed skin, a person's camera stands where the person stands, an effect is the same twice
 sound  left is left in every room, an engine is called an engine and a throat is not, dread is darker than terror, silence is silent
 night  the bar tells the truth about a job in parts, the disk gets room without losing a picture, two kinds of picture join into one film, a look costs one small sheet
-words  every file a guide names is there, every call it names exists, nothing private is written down"""
+words  the skill stays small, its description short, no script goes online, every file a guide names is there, every call it names exists, nothing private is written down"""
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SKILL = os.path.dirname(HERE); KIT = os.path.join(SKILL, 'blender'); PARTS = ('words', 'sound', 'night', 'tiles', 'game', 'plants', 'weather', 'streets', 'rigs', 'film'); bad = []
 LIVE = sys.stdout.isatty() or 'all' in sys.argv or 'SAYALL' in os.environ; count = [0]
@@ -42,6 +42,9 @@ def words():
         except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError): continue
         hit += [f'{p}:{i} {m.group(0)}' for i, l in enumerate(s.split('\n'), 1) for b in B for m in [re.search(b, l, re.I)] if m]; hit += [f'{p}:{i} a sign outside plain text' for i, l in enumerate(s.split('\n'), 1) if re.search('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u2014]', l)]
     ok(f'nothing barred in {len(tracked)} files', not hit, '; '.join(hit[:12])); r = subprocess.run([sys.executable, '-m', 'compileall', '-q', KIT, HERE, os.path.join(SKILL, 'template'), os.path.join(SKILL, 'showcase')], capture_output=True, text=True); ok('all code can be read', r.returncode == 0, r.stdout[:200])
+
+    head = open(os.path.join(SKILL, 'SKILL.md'), encoding='utf-8').read().split('---')[1]; F = dict(l.split(': ', 1) for l in head.strip().split('\n') if re.match(r'\w[\w-]*: ', l)); d, c = F.get('description', ''), F.get('compatibility', ''); size = sum(os.path.getsize(os.path.join(SKILL, p)) for p in tracked if os.path.isfile(os.path.join(SKILL, p))) / 1e6; ok('the skill can be uploaded by hand: a short description without a colon, a few megabytes', 0 < len(d) <= 200 and ': ' not in d and 0 < len(c) <= 500 and ': ' not in c and re.fullmatch(r'[a-z0-9-]{1,64}', F['name']) and size < 10, f'{len(d)} letters, {size:.1f} MB')
+    net = [f'{p}:{i}' for p in tracked if p.endswith(('.py', '.sh', '.swift')) and p != 'scripts/self_test.py' for i, l in enumerate(open(os.path.join(SKILL, p), encoding='utf-8'), 1) if re.search(r'\b(import|from) (urllib|requests|http|socket|ftplib|smtplib)\b|\burlopen\b|URLSession|URL\(string|(^|[\s;|&(])(curl|wget|nc|ssh|scp) +[-\w"$]', l)]; ok('no script goes online', not net, net[:6])
 
 def sound():
     import numpy as np; sys.path.insert(0, HERE); import sound_place as P; from sound_kit import SR, band

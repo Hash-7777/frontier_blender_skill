@@ -1,7 +1,8 @@
 ---
 name: frontier-blender-skill
-description: Makes finished 3D work in Blender from one sentence, by writing code, looking at the pictures and correcting them. Two roads. MOVIE - teasers, trailers, launch films, product films, title sequences, creatures, title cards, loops and motion graphics with story, light, sound, voice and a checked master. GAME - game-ready props, characters, building kits, streets of any country, trees and plants, vehicles, effects and sprite sheets with light meshes, baked maps, far copies, colliders, weights and a measured report. Use whenever someone asks for a video, an animation, a 3D model, a render, a scene, a place, a creature, a game asset, an effect, or wants an existing model checked, lightened, unwrapped, baked or exported. Made for frontier models, which give the best results.
+description: Films, videos, animations, renders and game-ready 3D assets in Blender from one sentence. Creatures, props, streets, plants, effects. Checks and repairs 3D models too. Made for frontier models.
 license: MIT
+compatibility: Blender 5, Python 3.9 or newer with numpy, scipy and pillow, ffmpeg, and an agent that may run commands and write files on this computer. The scripts do not go online.
 metadata:
   author: Seif Hashish
   version: 1.0.0

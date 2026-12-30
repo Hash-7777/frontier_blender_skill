@@ -152,6 +152,10 @@ They are here to be read, never to be repeated: the skill remembers what a film 
 You need Blender 5 and an AI agent that can write files and run a command. **For the best results, let it work with a frontier model.**
 
 1. Put this folder where your agent looks for skills, or tell it: *read `SKILL.md` in this folder and follow it.*
+
+   ```
+   git clone https://github.com/Hash-7777/frontier_blender_skill frontier-blender-skill
+   ```
 2. Say what you want.
 3. Answer up to five short questions, or say *you decide*.
 
@@ -166,6 +170,16 @@ Check this model and tell me why my game got slow.
 ```
 
 `python3 scripts/doctor.py` says what is on your computer and what is missing. Nothing is installed without your yes.
+
+### What it needs, and what it is allowed
+
+| | |
+|---|---|
+| **Size** | about 3 MB, light enough to be uploaded by hand as well. Its description is short enough for that too |
+| **Where** | best with an agent that works on your own computer, in a folder of your project. A web chat cannot start your Blender: there it writes whole files, and you run them (`AGENTS.md`) |
+| **Programs** | Blender 5, Python 3.9 or newer with numpy, scipy and pillow, ffmpeg |
+| **Permission** | to run commands: the scripts start Blender, Python and ffmpeg, and write into the folder of your work and this folder. Your agent asks you for it the way it always does |
+| **Internet** | the scripts never go online and send nothing. What your agent itself does online is up to you and its settings |
 
 ## It reads only what your job needs
 
