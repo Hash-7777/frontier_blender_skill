@@ -17,6 +17,7 @@ Any other long job, a film in many parts, a row of bakes, a set of game assets, 
 
   count  files that appear, a picture kept as .png and .jpg counts once     log  a text whose newest "123 of 4356" or "123/4356" is read
   file   one file at the end     of  how many     each  seconds for one, your best guess; as soon as some are there, the real time is taken
+  ready  a file that is written at the very end. A report that is opened when the last step begins would call the film ready far too early
 
 The percentage follows the time, not the number of files: half of the bar is half of the wait."""
 import glob, json, os, re, shutil, subprocess, sys, time
