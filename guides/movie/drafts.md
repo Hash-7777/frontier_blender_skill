@@ -2,6 +2,15 @@
 
 A film is judged by its movement, and movement cannot be judged from stills. The draft shows every picture of the film, moving, with its sound, minutes after the scenes are written. Everything below it is about what must be looked at before a long render starts, because a fault found in the morning costs a night.
 
+## Order that saved a film
+
+1. **The hardest thing alone,** still and moving, until the person says yes. Then the film.
+2. **The whole film as a moving sketch,** small. 144 seconds at 960 x 540 took about an hour on a small laptop and showed every fault that single pictures hide.
+3. **Not stills with a sliding lens.** A still moved through its own depth carries about 30 cm. More, and thin near things melt; a door with a still behind it reads as a picture in a frame.
+4. **Search the whole film for the kind of fault that was named,** not only the place.
+5. **Same lens, same light** for before and after, or the comparison proves nothing.
+6. Send two copies: a full one, and one under 30 MB for the phone.
+
 ## The draft
 
 ```

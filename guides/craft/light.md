@@ -7,6 +7,29 @@
 - **Never an empty background.** The dark needs a place in it.
 - **Metal and glass show the room, not themselves.** Give them something to look at: a bright card, a dark one, a warm wall behind the lens.
 
+## The hour decides
+
+```python
+import light
+light.hour(16.6, lat=30, day=250, north=128)          # sun, its color and strength, the sky, and the lens, from the hour and the place
+```
+
+A sun of 5 degrees is a twentieth as strong as at noon and deep orange, because its light comes through ten times more air. Set by hand, one of the three is always wrong. Before nine and after four a place has shape; at noon it is a map.
+
+## Ray by ray
+
+**In a film** the true engine (`ENGINE=cycles`, `guides/movie/night.md`) brings what no trick does: red light from a red wall, soft dark in corners, the sky in a wet road. Start with the quick engine, and give the true one the shots that live from light.
+
+**In a game** the same rays are followed once, at your desk:
+
+| | Costs the game | For |
+|---|---|---|
+| `light.into_corners(things)` | nothing | small things, dense nets |
+| `light.bake_light(things, 'out/light/yard', sun=False)` | one picture for a whole yard | walls, floors, houses. The sun stays the game's own, so its shadows can move |
+| the same with `sun=True` | the same, and no shadows drawn at all | places where nothing moves |
+
+`color x light x times`, no more. A room with kept light runs quicker than one with three lamps and looks like a film. Things that move take their light from the nearest place: one color for up, one for down, every two meters.
+
 ## Set-ups that held
 
 | For | Key | Others |
@@ -16,6 +39,11 @@
 | a room by day | sun 6 to 15 degrees high, through something: leaves, bars | the sky, and a weak wide light where the sun leaves the wall |
 | fear | one strong lamp **behind** the thing, the next lamp dead, haze between | an eye light that only the eyes receive |
 | a morning | sun through real leaves, curtains, one plant's shadow | cream, never white |
+
+- **The shade makes the drama,** not the lamp. Lower its rim: the light is cut off, stands on the wall as an arc, and leaves dark between two lamps.
+- **An empty blur is the cheapest-looking background there is.** Old concrete with water stains, a wet floor, covered shapes standing in it: give the dark a place.
+- **Two rims, one cold, one warm,** a warm key from the side, hardly any fill.
+- **A glow or a stain without a reason:** switch the lamps off one by one, at tiny size. Ten seconds each.
 
 ## Air
 
@@ -33,7 +61,7 @@
 
 - 45 to 85 mm for things, 28 to 40 for places, 18 to 28 for a person who runs. A small thing close up has little in focus, a courtyard has everything.
 - Focus on the near eye.
-- **A print, not a filter** (`blender/finish.py`): soft shoulder in the lamps, cool shadows, warm lights, glow only from what is really bright, corners a little darker, grain less in the lights.
+- **A print, not a filter** (`color.md`, `blender/finish.py`): soft shoulder in the lamps, cool shadows, warm lights, glow only from what is really bright, corners a little darker, grain less in the lights.
 - Burnt under a thousandth of the picture, black under a fifth. **Too dark for a phone** is the most common fault: lift the subject, not the room.
 - **Find a stain of light** by switching lamps off one by one at tiny size.
 

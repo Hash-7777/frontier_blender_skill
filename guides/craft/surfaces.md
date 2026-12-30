@@ -50,3 +50,13 @@ A thing is metal or it is not: half a metal exists only at the soft border of a 
 - **A weave finer than two dots of the picture swims.** Let it fade with distance.
 - **Random marks can form a known sign.** Look at each one at full size.
 - **A pattern repeats** for every eye after the third time. Shift, turn or break it.
+
+## An old house from inside
+
+- **Plastic is one color, one shine, one soft edge.** Wood turned real when the picture held rings, pores and cracks, when shine and relief came from the same board, and when every piece was cut from another place of it (`oldwood.py`).
+- **Grain runs along the longest side** of every piece; strips above and below a panel need it flat, or it smears at the corners.
+- **A panel is a set of steps:** post, bead, hollow, slope, raised field. A flat box with a line round it never looks carved.
+- **Old wallpaper:** a dense printed pattern, slightly raised, on paper with fibers; then stains, torn places, seams, soot at the top, wear at the height of a hand.
+- **A weave finer than two dots of the picture swims** when one walks. Let it fade into soft noise with distance.
+- **Clay is not white plastic:** lumps, thumb prints, rake marks in two directions, pores, a little light inside.
+- **Look at every scratch and stain once at full size.** Chance can write a sign everybody knows.

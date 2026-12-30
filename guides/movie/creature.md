@@ -29,6 +29,9 @@ It builds in seconds, which is why it can be changed twenty times in a day. A ga
 | Spine | rigid plates that slide over each other, carved one by one. One bending skin is a worm |
 | Limbs | spindles of muscle with tendons, shrunk to 70%, veins on the finished surface |
 | Hands | nails darker than you think, dirt under and beside them |
+| Cheeks | cords from the cheekbone to the jaw, unequal, some torn. The mouth is what is left open between them, never a hole cut into a ball |
+| What comes out of a mouth | few needles of very unequal length from the dark behind the teeth. A beak or a comb is funny |
+| Wrinkles | dark in the fold, rubbed pale on the ridge |
 | Neck | slim, one skin into the first plate. A ball where two volumes meet is the first thing an eye finds |
 | Saliva | seven unequal threads, never thirteen even ones: sag, thin middle, bead, part |
 | Slime | clear, a little cloud, a little yellow, old blood. Green is a toy |
@@ -41,13 +44,31 @@ It builds in seconds, which is why it can be changed twenty times in a day. A ga
 - **A run is a whole number of steps,** so that all hands are down when it stops.
 - **Elbows:** two bones and a pole that turns with the arm. Limit the twist of the wrist to 90 degrees.
 - **Round every corner** by about a quarter of a meter, and take half a second to a second and a half to change from wall to ceiling.
-- **Rearing up** is its threat: slow, weight going back first, then the front half, hands opening last.
 - **Check it in numbers:** no joint turns more than its limit in one picture; never outside the room by more than a hand; never into the lens.
+- **Kinks in the path are kinks in the back.** Print every 5 cm how much the path turns. Mend the path, never the pose.
 - **A light copy** with a tenth of the points and the same bones is three times faster for every rough.
+
+## Standing up to strike
+
+One smooth glide up with both arms raised reads as cheering. What worked:
+
+1. **Coil:** down first, the back comes up.
+2. **Burst:** the base of the back before the head; the eyes stay on their victim all the time.
+3. **Weight:** a hand hits a wall and holds, the other pulls. What it hits answers: the door shakes, the wall thuds, the hit runs back through the spine.
+4. **Bow:** it bends back.
+5. **Strike,** and time stops in the middle of it, never in a finished pose.
+
+- **Every joint is a spring** that chases the next pose, each a little later than the one below it: `alive.chase(poses)`. Swinging on and following through come by themselves.
+- **Never both arms the same.** One claw up, the other hand on the wall.
+- **A hand that has hit does not slide.**
+- **Judge it as lines first:** the skeleton drawn from the victim's eyes and from the side takes three seconds and shows hands out of reach, horns in the ceiling, limbs in walls.
+- **An open claw:** the wrist well inside the picture, fingers forward and a little up, bent 4 to 22 degrees, spread wide. Fingers straight at the lens are a lump.
+
+**A scream one can see:** jaw 20 degrees wider in .2 s, the head shaking 7 degrees five times a second, one weak lamp from below for that moment. Too strong, and the sockets fill with light and the face turns friendly.
 
 ## Its light
 
-One warm hard key from high and beside, a cold rim, almost no fill: texture lives where light grazes. Give it its own lamp (`lamps.own_lamp`): it stays equally bright near the lens and far away, where a fixed lamp makes a pale thing of it. Keep every other fill lamp away from it (`lamps.leave_out`). Lamps for the eyes must not light the haze: `volume_factor` 0.
+One warm hard key from high and beside, a cold rim, almost no fill: texture lives where light grazes. Give it its own lamp (`lamps.own_lamp`): it stays equally bright near the lens and far away, where a fixed lamp makes a pale thing of it. **Pale skin is almost never the skin:** before its color is changed, list every lamp that reaches it and how far away each is. One from the direction of the lens makes chalk. Keep every other fill lamp away from it (`lamps.leave_out`). Lamps for the eyes must not light the haze: `volume_factor` 0.
 
 ## Its voice
 

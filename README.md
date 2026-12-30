@@ -10,7 +10,7 @@
 
 <br>
 
-You type a wish. Your AI agent writes the scene, lights it, looks at its own picture, says what a photographer would object to, and does it again until nothing is left to object to. Blender draws it.
+You type a wish. Your AI agent asks the few questions that matter, writes the scene, lights it, looks at its own picture, says what a photographer would object to, and does it again until nothing is left to object to. Blender draws it.
 
 This folder is what turns an agent into the whole studio: the kit, the eye, the ear, and the notes of everything that ever went wrong.
 
@@ -22,7 +22,7 @@ The picture above. No photograph, no scan, no downloaded model: shape, rust, woo
 
 ## The movie road
 
-<p align="center"><img src="assets/frames.webp" width="100%" alt="Six film frames: a blue sports car in front of an explosion, a creature reaching for the lens, the creature crouching among covered figures, a road that builds itself, an old hallway, a laptop on a desk"></p>
+<p align="center"><img src="assets/frames.webp" width="100%" alt="Six film frames: a red sports car in the air in front of an explosion, a creature reaching for the lens, the creature crouching among covered figures, the red car on a road that builds itself, an old hallway, a laptop on a desk"></p>
 
 Teasers, trailers, launch films, title sequences, creatures, loops. With a story, a clock, a score of its own, a voice if you want one, and a master that passes its checks.
 
@@ -37,9 +37,9 @@ Teasers, trailers, launch films, title sequences, creatures, loops. With a story
 
 ### Matter is a decision
 
-<p align="center"><img src="assets/matter.webp" width="100%" alt="One picture in five kinds of matter: real, mesh, clay, blueprint, neon"></p>
+<p align="center"><img src="assets/matter.webp" width="100%" alt="One red car in five kinds of matter: real, clay, blueprint, heat, mesh"></p>
 
-The same shot as film, mesh, clay, blueprint or light. Worlds that build themselves, come apart, and heal, in one unbroken take.
+The same car as film, clay, blueprint, heat or mesh. Worlds that build themselves, come apart, and heal, in one unbroken take.
 
 ### Creatures that hold a close-up
 
@@ -73,7 +73,18 @@ cd lantern && python3 $SKILL/scripts/game_asset.py make
 
 ### A place, not only a thing
 
-Roads, houses, plants and water come as builders, and every plant of a place shares one sheet of leaves. Leaves, bark, asphalt, brick and plaster are made of numbers. Water stains hang under the ledges because rain would leave them there, and fallen leaves lie where the wind would stop.
+Roads, houses, plants and water come as builders. Bark, asphalt, brick and plaster are made of numbers. Water stains hang under the ledges because rain would leave them there, and fallen leaves lie where the wind would stop.
+
+<p align="center"><img src="assets/streets.webp" width="100%" alt="Six streets built by the skill: old Cairo, a covered shop street in Singapore, a lane in Tokyo, tower houses in Yemen, a Nubian village, brick gables in Amsterdam"></p>
+
+**Streets of 200 countries and territories, in 82 kinds, ten of them Egyptian.** A whole street in one to four seconds, one object, about a dozen draw calls. Another number is another street of the same town.
+
+```python
+S = Street('egypt_old', long=44, tiles='cache/tiles', seed=3)
+S.mesh(); S.light(h=8.5)          # the sun of that country, at that hour
+```
+
+**Trees that grow.** Every branch fights for light, the losers die, and what is left looks like a tree because it became one. Leaves with veins, a fold and light through them, built one by one near the lens, as cards on one shared sheet for a game. Wind comes from somewhere and arrives late at the tips. Water follows the wind that blew over it.
 
 ### Never slower
 
@@ -120,6 +131,7 @@ You need Blender 5 and an AI agent that can write files and run a command.
 
 1. Put this folder where your agent looks for skills, or tell it: *read `SKILL.md` in this folder and follow it.*
 2. Say what you want.
+3. Answer up to five short questions, or say *you decide*.
 
 ```
 Make a 20 second teaser for my bakery. It opens at four in the morning.
@@ -133,6 +145,15 @@ Check this model and tell me why my game got slow.
 
 `python3 scripts/doctor.py` says what is on your computer and what is missing. Nothing is installed without your yes.
 
+## It reads only what your job needs
+
+A hundred pages of craft would drown any model. So the front page is one page. From there a small helper hands over the pages for this one job, in the order of the work, and leaves the rest closed.
+
+```
+python3 $SKILL/scripts/pick.py plan movie creature house sound
+python3 $SKILL/scripts/pick.py plan game street plants
+```
+
 ## Any frontier model
 
 Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions (how it reaches Blender, whether it sees pictures, how long a command may run, how much it can hold, whether it can start others) and gives it the way that fits. Strong eyes get the light, strong mathematics gets the clay, and a model that cannot see measures instead of guessing.
@@ -140,16 +161,27 @@ Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions 
 ## What is inside
 
 ```
-SKILL.md        the front door: two roads, twelve laws
+SKILL.md        the front door: ask, pick, walk one road, look again
 AGENTS.md       the same skill for every model
-blender/        the kit: light, lens, matter, clay, physics, people, water, fire, effects, plants, places, game
-scripts/        clock, draft, render, sound, voice, checks, delivery, game assets, surfaces, costs, effect sheets
-guides/         craft for both roads, movie, game: every guide is one step
+blender/        the kit: light, lens, matter, clay, physics, people, water, wind, light, dirt, fire, effects, plants, streets, game
+scripts/        the picker, clock, draft, render, sound, voice, grade, checks, game assets, surfaces, costs, effect sheets
+guides/         the questions, then craft for both roads, movie, game: every guide is one step
 showcase/       finished clips and their source
 template/       the film and the asset every new work begins with
 ```
 
 `python3 scripts/self_test.py` holds the whole kit against known answers: a box whose weight is known, a walk whose speed is known, a sound that has to come from the left.
+
+<br>
+
+## License
+
+[MIT, with credit](LICENSE). Use it for anything, paid work included. One condition: whoever uses it, anywhere, names its creator in the credits:
+
+```
+Made with the Frontier Blender Skill by Seif Hashish
+https://github.com/Hash-7777/frontier_blender_skill
+```
 
 <br>
 

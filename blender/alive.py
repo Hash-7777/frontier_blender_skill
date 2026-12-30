@@ -31,6 +31,17 @@ def spring(push, dt, hz, damp=.15, limit=1.2, link=0.0, start=0.0):
     return out
 
 
+def chase(poses, lag=.02, step=1 / 480, hits=()):
+    """A back, a neck, an arm that goes from pose to pose like a body. poses: [(second, (angle of each joint from the base outward), turns a second, damping), ...]: 2 to 3 and .5 to .8 for flesh.
+    Each joint is a spring that hears of the next pose lag seconds later than the one before it. hits: [(second, how hard)]: a hand lands and it runs through all of them. Gives f(t), one angle a joint."""
+    import numpy as np
+    t0, t1 = poses[0][0], poses[-1][0] + 1.5; n = int((t1 - t0) / step) + 1; k = len(poses[0][1]); at = np.array([p[0] for p in poses]); G = np.array([p[1] for p in poses], float); hz = np.array([p[2] for p in poses]) * 2 * math.pi; z = np.array([p[3] for p in poses]); late = np.arange(k) * lag; x, u = G[0].copy(), np.zeros(k); X = np.zeros((n, k)); J = np.arange(k); done = set()
+    for i in range(n):
+        t = t0 + i * step; q = np.clip(np.searchsorted(at, t - late, 'right') - 1, 0, len(at) - 1); w = hz[q]; u = u + (w * w * (G[q, J] - x) - 2 * z[q] * w * u) * step; x = x + u * step
+        for h, (th, hard) in enumerate(hits):
+            if t >= th and h not in done: done.add(h); u = u - hard * np.linspace(20, 95, k)
+        X[i] = x
+    T = t0 + np.arange(n) * step; return lambda t: np.array([np.interp(t, T, X[:, j]) for j in range(k)])
 def tempo(keys, at, value=0.0):
     """keys: (frame, how fast time runs), 1 is real life; between two keys the speed eases over. Gives clock(frame) in seconds, with clock(at) = value.
     A leap needs it: a little faster than life on the way up, almost still for half a second at the top, then gravity at full speed. One slow speed

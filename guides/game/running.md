@@ -29,9 +29,10 @@ In this order; the first ones are nearly free and nobody sees them:
 2. **One picture for a family:** all plants on one sheet, everything painted in one material with its color in the corners.
 3. **Far copies,** and nothing at all beyond a distance.
 4. **Shadows:** only the near part of the world, trees throw theirs from the *second* far copy, grass and leaves on the ground throw none. Often a quarter of the whole frame.
-5. **Leaves cut out, never see-through,** cards cut close (`plants.md`).
-6. **Pictures packed for the chip,** none over 2048, sides that are powers of two.
-7. **What is behind the player** is left out: the world in cells of 16 to 32 m.
+5. **Light kept in a picture** instead of lamps (`light.bake_light`): it looks better *and* runs quicker.
+6. **Leaves cut out, never see-through,** cards cut close (`plants.md`).
+7. **Pictures packed for the chip,** none over 2048, sides that are powers of two.
+8. **What is behind the player** is left out: the world in cells of 16 to 32 m.
 
 ## What makes a game slow without anybody noticing at the desk
 

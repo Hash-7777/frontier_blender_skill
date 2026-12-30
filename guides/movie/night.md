@@ -58,3 +58,24 @@ A film must come out of an ordinary laptop. Plan for the weakest computer in the
 - **Build light.** One shot of a hundred frames with a slow camera costs a third of three hundred. Share one mesh between copies, keep surfaces made by the scene instead of large pictures, light with few lamps, and cut on the beat instead of holding.
 - **Without a usable graphics chip** the planner says so and measures the ray engine on the processor instead. Then keep built worlds for one or two hero shots, and carry the rest with flat drawn shots, which cost half a second a picture. A single frame drawn well, with a slow move over it, can be a whole shot.
 - **What differs between systems.** Clips and delivery files are made by the system's encoder on a Mac and by ffmpeg elsewhere (`scripts/clip.sh`). The listening check (`hear.swift`) needs a Mac. On Windows run the scripts in the Bash that comes with Git.
+
+## Before the long night
+
+- **One picture of every scene at the exact settings of the night:** size, rays, full hair. Then the log, then the first pictures after a minute. A night once died in its first minute.
+- **A file of yours may not be called like a part of Python** (`numbers.py`, `random.py`, `types.py`): it hides the real one, and something far away falls over.
+- **Bake modifiers once before a moving shot:** 4 s a picture became .13. A run in one go beats picture by picture.
+- **Patterns for copies do not stay in the scene.** A hidden ball a meter wide blocked a lamp for a day. Look at the scene as a mesh: it shows what hides in the dark.
+- **Work folders end in `.noindex`** on a Mac, or the system reads every new picture.
+- **Pause, do not fight.** The night's Blender can be held (`kill -STOP`), a test drawn, and let go again (`kill -CONT`). Two at work make both slow.
+- **Do not edit a shell script that is running.** What it calls later may still change.
+- **Draw again only what is missing.** Pictures carry their number: take out the fifteen that are wrong and start the same command.
+- **A thing is saved when it was started once from its new place,** not when it was copied there.
+- **Look at every effect at the final size.** A smear with steps nobody saw at 540 was corrugated paper at 1080.
+
+## Few rays, and still calm
+
+Six rays a picture crawl. `near.near('shot')` writes the distances, about a second a picture, and `steady.py` looks every point up in the three pictures before and after it, where it truly was then, and takes the mean of those that agree. Six rays then look like thirty. What moves by itself keeps its own picture.
+
+```
+python3 $SKILL/scripts/steady.py frames/hall near/hall frames/hall-calm
+```

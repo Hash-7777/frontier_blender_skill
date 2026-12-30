@@ -92,3 +92,17 @@ RES=640x360 SPP=8   a look                             RES=1920x1080 SPP=16   fo
 - **Two pictures a pose** reads as made by hand (`showcase/paper`).
 - **The whole film** is `cut.py` for the times, a scene file a shot, `sound/score.py` on the same times, and `render_film.py` for the rest.
 
+## Weather, places, edges
+
+| | |
+|---|---|
+| `light.hour(16.6, lat, day, north)` `light.bake_light` `light.into_corners` `light.wear` | the sun of an hour and a place; light followed ray by ray and kept |
+| `breeze.Wind(speed, way, gusts, loop)` `.blow` `.adrift` `.shader` | gusts, leaves in the air |
+| `waves.Water(wind, reach, way, deep, loop)` `.sheet` `.afloat` `.ride` `.at` `.shader`, `waves.rings` | water by its wind, boats on it, drops |
+| `dirt.dirty(thing, dust, rain, mud, wear, damp, moss)` | dirt on any material |
+| `edges.Edges(sheet)` `.wear` `.inner` `.joint` `.mesh` | chips, rubbed paint, dirt lines |
+| `places.road` `front` `town` `gather` `waterline` `surface(rain=)` | streets, houses, puddles |
+| `plants.tree` `bush` `hedge` `vine` `palm` `tufts`, `.mesh` `.real` `.lods` | plants for games and for films |
+| `leaves.bloom(name, kind, size, open=)` | one flower, petal by petal: `rose` `daisy` `blossom` `petal` |
+| `streets.Street(kind, long, tiles, seed)`, `.mesh` `.plant` `.light` `.eye` `.price` | a street of any country; `python3 blender/streetbook.py` lists them |
+| `alive.chase(poses)` `near.near(name)` | a body that goes from pose to pose on springs; distances for `scripts/steady.py` |

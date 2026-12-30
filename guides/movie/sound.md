@@ -43,11 +43,13 @@ s.save('sound/film.wav')
 
 ## Bodies
 
-- **Steps** are the steps of the picture (`Walk.STEPS`): heel, then ball, a little cloth, never two the same.
+- **Steps** are the steps of the picture (`Walk.STEPS`): heel, then ball, a little cloth, never the same one within five, 6 % quicker or slower each. Dull on carpet, hollow on planks. Running adds a third, slower sound: the weight. Walking about -24 dB, running -12.
+- **Something large on bare feet:** a foot slowed to .6, a floor hit slowed to .5, then three to five nails, one after the other, now and then a joint. One of its feet always comes down harder.
 - **Breath changes with the body.** Walking: hardly there. Running: two steps in, two out, about fifty a minute, the voice breaking through in half of them. Fear: gulped, held, a shivering way out. Relief: the longest sound of the film. One loop for all of it is the first thing people complain about, and it must never lie over the scene.
 - **A fall** is six sounds: scuff, knees (-.32 s), hands (-.16), chest (0), the thing that was carried (+.06), dust. Then .36 s in which nothing comes, a torn breath, a cough. For half a second everything else goes dull.
 - **A crack** is one break of a thousandth of a second, then 14 to 34 smaller ones within a tenth, and a short low pop.
-- **Keys** are three sounds: finger on cap, bottom, return. Each key a little different, the wide ones deeper.
+- **Keys** are three sounds: finger on cap, bottom, and .07 to .1 s later the return. Without the return the ear hears a mouse. A letter always sounds like itself, three takes in turn, force differing by about a tenth; the first of a word firmer, quick ones lighter; the wide keys deeper, and they rattle. Under them the body of the desk: a thump on wood, hardly any on a knee.
+- **Breath is a part, not a loop.** Written line by line: through the nose when calm or hiding, the mouth when working or afraid, and **nothing at all where something has been seen**. A held breath is the most frightened sound there is. 13 to 20 dB under everything else; only a fall is as loud as the world.
 - **Nothing creaks by itself.** "Weird creaking" was a sound without a cause in the picture.
 
 ## Voices of things that never lived
@@ -60,7 +62,15 @@ Voices computed from tones failed three times: "a computer", "a motor bike". Rea
 - **Tear** is uneven noise between 40 and 95 a second, never an even wobble. The voice breaks over by three to five half tones, about half way.
 - **A hill, not a wall:** up in 35 thousandths, a dip before the break, a second top, a fall.
 - Longer first, then bent. The other way round it is chopped to pieces.
-- **Never the same one twice.** Write a list of situations (far off, over your head, hunting, reared up, hurt, gone) and make a sound for each.
+- **A creature has moods, not a sound.** One small maker for each: a far call, sniffing, a croak, a purr, a warning, a huff on its own steps, a bark, roars (from the floor full of chest, on the wall torn, on the ceiling hissing), the attack, breath in the face, a held roar. Each source rests after it was heard.
+- **No human throat in it,** not even far down in the mix. People hear it at once. Humans stay with the humans.
+- **Rough means danger, pure means friendly.** Only uneven tearing frightens; an even beat, however fierce, is a motor.
+- **Clicks belong to a breath drawn in,** in uneven little groups with gaps.
+- **Its size and its pitch are two things.** Move the size of the throat apart from the pitch, or one hears the machine.
+- **Look at a recording before you use it:** a row of even bars in its picture is an engine, whatever animal it was.
+- **It sounds from where it is** in that second: angle and distance from its skeleton, the answer from the room.
+- **When time stops, the sound stops too:** a sixth of a second of the roar standing in the air, fading over two.
+- **A crowd** is twelve voices, each with its own size, place and start; behind a closed door the same crowd, low and dull.
 - Use only recordings you may use, and keep where they come from in your private notes.
 
 ## The mix
@@ -68,6 +78,8 @@ Voices computed from tones failed three times: "a computer", "a motor bike". Rea
 - **Measure each layer alone.** In a chase the hunter lies above the runner's breath.
 - Breath hides clicks. When teeth must be heard, the breath steps back.
 - A question that matters gets its own space: 8 dB over the room between 400 and 3,500 Hz.
+- **Who is heard?** Write every layer to its own track and take each step, key and breath against everything else at that moment: 8 to 15 dB over a quiet room, about 3 under in a chase.
+- **Say loudness in dB, never as a gain.** The same gain gave -18 and -4 dB on two tries of the same call.
 - **Mute test:** leave a layer out. If nothing is lost, it goes.
 - Never trust one measurement. "Everything is at -27 dB" was the measurement's fault.
 - You can measure sound and not hear it. Send voices alone, on a short reel, before they go into the film.

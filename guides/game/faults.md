@@ -17,7 +17,12 @@
 | a bush floats | no stem, no dark at its foot | stems, leaves to the ground, contact shade |
 | flowers shine like plastic | full color, one hue | under 80 %, two hues, shade between them |
 | a wall looks printed | color without roughness and direction | all three maps; `bake` |
-| far houses are boxes | no windows | `town()` |
+| far houses are boxes | no windows, one roof line | `town()`, `streets.md` |
+| everything pale | haze brighter than a sunlit wall, one paint, too much exposure | `streets.md`; `grade.py read` |
+| edges like cut with a knife | nothing happens on them | edge decals, `edges.md` |
+| water like oil or plastic | only one size of wave, nothing to mirror | waves, ripples and rings; `guides/craft/water.md` |
+| trees nod together | one wave for all | gusts that travel, three speeds; `guides/craft/wind.md` |
+| indoor light flat and gray | no bounce | kept light: `guides/craft/light.md`, *Ray by ray* |
 | everything stands on the ground like toys | no contact shade, no dirt line, no drift | shade in the corner, dust, leaves, grass in the joint |
 | a stutter now and then | something is built or loaded in one frame | a little each frame, packed pictures (`running.md`) |
 

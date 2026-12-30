@@ -25,4 +25,4 @@ Four bones to a point, sum of one, nothing under a hundredth: `weights(o)` sees 
 
 ## Wind
 
-`wind(o)` writes into the vertex colors: red how far a point bends, green each leaf's own moment, blue the flutter at its rim. One small shader in the engine reads it for a whole forest, without a bone.
+`wind(o)` writes into the vertex colors: red how far a point bends, green each leaf's own moment, blue the flutter at its rim. `breeze.Wind(...).shader()` prints the shader that reads it, for a whole forest, without a bone. How wind behaves: `guides/craft/wind.md`.

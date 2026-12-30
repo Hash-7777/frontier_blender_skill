@@ -32,8 +32,10 @@ If your shell forgets the folder or its variables between commands, write every 
 
 | | Then |
 |---|---|
-| a large context | `SKILL.md`, `guides/craft/kit.md`, `guides/craft/critic.md`, the road, and the one showcase scene nearest in technique |
-| a small one | `SKILL.md`, `guides/craft/kit.md`, then one guide a step. Read only the head of a kit file, never the whole folder. Keep `notes.md` and trust it more than your memory |
+| a large context | `SKILL.md`, then what `python3 scripts/pick.py plan ...` names for this job, `guides/craft/kit.md` before the first scene, and the one showcase scene nearest in technique |
+| a small one | the same, one page a step, long pages by their parts (`pick.py read movie/sound 3`). Keep `notes.md` and trust it more than your memory |
+
+More room is no reason to read more. What does not belong to this job makes the work worse.
 
 Do not guess the name of a call: every file in `blender/` and `scripts/` begins with its instructions. Blender's own calls change between versions; when one fails, ask Blender (`dir()`, `help()`), not your memory.
 
@@ -55,7 +57,7 @@ Be honest and use it.
 
 ## 7. What every model does alike
 
-- Three lines before the work: what it will be, for whom, how long it takes.
+- The questions of `guides/ask.md` first, five at most, each with an answer to offer. Then three lines: what it will be, for whom, how long it takes.
 - Something to see early, and at every step.
 - Plain words. No jargon the person did not use first.
 - A yes before installing, before anything long, before anything that cannot be undone.

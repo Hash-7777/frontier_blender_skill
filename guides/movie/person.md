@@ -29,6 +29,13 @@ w.STEPS                     # every footfall in seconds: the sound uses the same
 
 Sharp pictures stutter in a quick turn. `finish.turned()` smears the picture along the turn at .62 of a picture's time, averaged as light. Where bright doors or lamps fly past, darken by up to a third as well: it keeps the changes of light under the safe limit (`scripts/flash_scan.py`).
 
+## The set from the other side
+
+- **From outside nobody may see the back of the inside.** While they are in the yard, draw only the yard: the back of a hall once stood in the sea like a strange house.
+- **Backward through a wall gives empty pictures.** A lens that leaves a room rises first, then moves back. Search the draft for pictures without any contrast.
+- **The lamp that follows a face gets weaker as the face comes near,** or the best moment is a white blot. If it is drawn already: divide by a soft copy of the brightness, then sharpen the small shadows.
+- **Look at the second picture of every loud moment.** What screams must be lit.
+
 ## Doors
 
 First 13 degrees while the latch gives, a wait, then the swing to about 112 degrees and a small bounce. A slammed door takes .27 s. What lies behind is a **real room, drawn from where the eye is in every picture**: a still picture in a frame is seen at once.

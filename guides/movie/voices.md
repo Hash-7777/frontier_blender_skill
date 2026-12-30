@@ -25,6 +25,17 @@ Describe a person, not a style: age, temper, what they think of the thing they t
 - Commas where a person would breathe. Figures and units in words. Names the way they are said (`"say_as"`).
 - Leave holes: a third of the film without words.
 
+- Contractions, words one would say to a friend. If you would not say it, rewrite it.
+- **One thought is read in one breath,** two sentences that belong together as well, and cut at the pause.
+- A comma is a breath, a full stop is a landing, a question lifts.
+- A figure that will still grow is said round ("more than twelve hundred") and shown exactly.
+- Short words that sound like others come out as others. Change the word, not the seed.
+- Ask which English, American or British, before the first line, and keep words, spelling and figures in it.
+
+## Recording a person
+
+Ten to twenty-five seconds, once: never the whole script. A soft room with a coat or a curtain near, a hand's width from the microphone, standing, in the mood the film should have, because a copy takes mood, pace and room along. Noise and echo hurt most: record again rather than repair. The recording stays on their computer and is never committed.
+
 ## Checking a read
 
 - A stall, a hum, a swallowed last word: another `seed`.
