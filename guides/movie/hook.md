@@ -1,6 +1,6 @@
 # Why people stay
 
-Attention, turned into rules for a film. They are working rules: made by showing films to people, watching where they left, and cutting again. When a film disagrees with a rule, believe the people watching it.
+Attention, turned into rules for a film. They are working rules from making films and cutting them again, not laws. When a film disagrees with a rule, believe the people watching it.
 
 ## The first two seconds
 

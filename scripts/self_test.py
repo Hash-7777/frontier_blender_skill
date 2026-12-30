@@ -3,7 +3,7 @@
 """Does the kit still tell the truth? Small things with known answers, held against what the tools say.
 
   python3 scripts/self_test.py            everything, under a minute
-  python3 scripts/self_test.py game       one part: words sound tiles game plants weather streets rigs film
+  python3 scripts/self_test.py game       one part: words sound night tiles game plants weather streets rigs film
 
 game   a box with a known weight, a floor with one bad seam, far copies that must be farther than near ones, a file read back
 tiles  surfaces without a seam, stripes that are found and stripes that are not there, a file that got heavier
@@ -12,10 +12,11 @@ streets every country has its kinds of street, a few are built, closed at the en
 weather wind, waves and a boat held against their own numbers, loops that close, light kept in a picture, chips that stay on their edge
 rigs   a walk of known speed, a cycle that closes and one that does not, five bones where four are allowed, wind, a card
 film   the draft engine draws, clay becomes a closed skin, a person's camera stands where the person stands, an effect is the same twice
-sound  left is left in every room, an engine is called an engine and a throat is not
+sound  left is left in every room, an engine is called an engine and a throat is not, dread is darker than terror, silence is silent
+night  the bar tells the truth about a job in parts, the disk gets room without losing a picture, two kinds of picture join into one film
 words  every file a guide names is there, every call it names exists, nothing private is written down"""
 import os, re, subprocess, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); SKILL = os.path.dirname(HERE); KIT = os.path.join(SKILL, 'blender'); PARTS = ('words', 'sound', 'tiles', 'game', 'plants', 'weather', 'streets', 'rigs', 'film'); bad = []
+HERE = os.path.dirname(os.path.abspath(__file__)); SKILL = os.path.dirname(HERE); KIT = os.path.join(SKILL, 'blender'); PARTS = ('words', 'sound', 'night', 'tiles', 'game', 'plants', 'weather', 'streets', 'rigs', 'film'); bad = []
 def ok(what, good, say=''): print(('  ok     ' if good else '  WRONG  ') + what + (f'   {say}' if say != '' else ''), flush=True); good or bad.append(what); return good
 
 
@@ -45,6 +46,27 @@ def sound():
     t = np.arange(int(.12 * SR)) / SR; k = np.r_[np.sin(2 * np.pi * 180 * t) * np.exp(-t / .02) + band(np.random.default_rng(1).standard_normal(len(t)), 600, 3000) * np.exp(-t / .006) * .5, np.zeros(SR // 2)]; lean = lambda p, a: 10 * np.log10(np.divide(*(P.there(k, a, 2.5, p) ** 2).sum(0)))
     for p in P.PLACE: a, m, b = lean(p, -90), lean(p, 0), lean(p, 90); ok(f'{p}: left is left, ahead is ahead', a > 1.5 and b < -1.5 and abs(m) < .6, f'{a:+.1f} {m:+.1f} {b:+.1f} dB')
     t = np.arange(SR * 2) / SR; g = np.random.default_rng(3); motor = np.sin(2 * np.pi * 70 * t) * (1 + np.sin(2 * np.pi * 23 * t)); w = np.interp(t, np.sort(g.uniform(0, 2, 60)), g.uniform(0, 1, 60)); throat = band(g.standard_normal(len(t)), 300, 1500) * (.2 + w); a, b = P.engine(motor)[0], P.engine(throat)[0]; ok('an engine is heard as one, torn air is not', a > .6 and b < .42, f'{a} and {b}')
+
+    v, r = np.zeros(4 * SR), g.standard_normal(4 * SR) * .02; v[SR:2 * SR] = np.sin(2 * np.pi * 900 * np.arange(SR) / SR) * .2; h = P.heard(v, r); ok('a voice over the rest is found, one under it is not', len(h) == 1 and h[0][:2] == (1.0, 2.0) and h[0][2] > 6 and not P.heard(v * .02, r), h)
+    import players as O; m = O.Score(9, seed=4); m.chord(0, 3, ['D2', 'A2'], -32, .2, rise=1); m.rise(3.2, 2.8, 'D3', 'Ab3', 15, -17); m.nothing(6, 6.5); m.stab(6.5, -13, .8); m.run(7.3, 8.8, ((0, 0),), .145, -21, -17); x = m.sound(); a, b = m.feel(0, 3), m.feel(4.5, 6); ok('dread is darker than terror', a[0] < 1300 < 1500 < b[0], f'{a[0]} and {b[0]} Hz'); ok('nothing is nothing, and the blow is not', np.abs(x[int(6.03 * SR):int(6.48 * SR)]).max() < 1e-9 and np.abs(x[int(6.5 * SR):int(6.7 * SR)]).max() > .1); ok('a string has a pitch, noise has none', P.sings(O.section('D4', 1, .6)) > .6 > .4 > P.sings(g.standard_normal(SR)))
+
+def night():
+    import tempfile, json, time, shutil, numpy as np; from PIL import Image; sys.path.insert(0, HERE); import film_bar as B, room as M, render_film as F; home = os.getcwd()
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            os.chdir(d); now = time.time(); g = np.random.default_rng(1); [os.makedirs(q) for q in ('a', 'b', 'out', 'sound', 'frames/full/one', 'frames/full/two')]
+            for i in range(40): open(f'a/{i:03d}.png', 'w').write('x' * 900); os.utime(f'a/{i:03d}.png', (now - 400 + 2 * i,) * 2)
+            for i in range(3): open(f'a/{i:03d}.jpg', 'w').write('x')
+            for i in range(20): open(f'b/{i:03d}.png', 'w').write('x' * 900); t = now - 900 + 4 * i + (600 if i > 9 else 0); os.utime(f'b/{i:03d}.png', (t, t))
+            json.dump(dict(title='A film', ready='out/ok.txt', steps=[dict(name='story', count='a/*', of=40), dict(name='ending', count='b/*', of=50), dict(name='joining', log='out/join.log', of=400, each=.1), dict(name='checks', file='out/ok.txt', each=60)]), open('bar.json', 'w')); open('out/join.log', 'w').write('100 of 400\n120 of 400, 12 s\n')
+            q = B.look(now); R = {r['name']: r for r in q['rows']}; ok('a picture kept twice counts once, a pause is no pace, a log is read', (R['story']['have'], R['ending']['have'], R['joining']['have']) == (40, 20, 120) and abs(R['ending']['each'] - 4) < .1, f"{R['story']['have']} {R['ending']['have']} {R['joining']['have']}, {R['ending']['each']:.1f} s"); ok('the bar is the share of the wait', abs(q['left'] - (30 * 4 + 28 + 60)) < 1 and abs(q['part'] - (1 - 208 / 380)) < .01 and not q['done'], f"{100 * q['part']:.1f} %"); open('out/ok.txt', 'w').write('x'); ok('and it ends', B.look(now)['done'] and 'ready' in B.text(B.look(now))); os.remove('bar.json')
+            for n in ('one', 'two'):
+                for k in range(1, 7): p = f'frames/full/{n}/{k:05d}.png'; Image.fromarray(np.clip(g.normal(90 + 20 * k, 9, (180, 320, 3)), 0, 255).astype('u1')).save(p); os.utime(p, (now - 999, now - 999))
+            s = 'frames/full/one/'; Image.new('RGBA', (320, 180), (9, 9, 9, 90)).save('a/see.png'); Image.fromarray(np.full((180, 320), 40000, 'u2')).save('a/deep.png'); open('a/cut.png', 'wb').write(open(s + '00001.png', 'rb').read()[:3000]); ok('glass, 16 bits and half a file stay as they are', not any(M.shrink(f'a/{q}.png') for q in ('see', 'deep', 'cut')) and all(os.path.exists(f'a/{q}.png') for q in ('see', 'deep', 'cut')) and not M.whole('a/cut.png'))
+            was = np.asarray(Image.open(s + '00004.png'), 'f4'); new = s + '00006.png'; os.utime(new); n = M.make([s]); off = np.abs(np.asarray(Image.open(s + '00004.jpg'), 'f4') - was).mean(); ok('room is made, the newest is left alone, the eye sees no change', n == 5 and os.path.exists(new) and off < 2.5, f'{n} pictures, {off:.1f} of 255')
+            json.dump(dict(fps=6, size='320x180', shots=[dict(name='one', frames=6, start=0), dict(name='two', frames=6, start=1)]), open('cut.json', 'w')); ok('nothing counts as missing', [len(F.have('full', x)) for x in ('one', 'two')] == [6, 6] and not F.lone('full', 'two', 6))
+            if shutil.which('ffmpeg'): F.join('full'); r = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames,width', '-of', 'csv=p=0', 'out/full/film.mov'], capture_output=True, text=True).stdout.strip(); ok('both kinds join into one film', r == '320,12', r)
+        finally: os.chdir(home)
 
 def tiles():
     import numpy as np, tempfile, json, struct; sys.path.insert(0, HERE); import tiles as T, game_look as K, game_cost as C; from PIL import Image
@@ -127,7 +149,7 @@ def inside(part):
 def main(a):
     todo = [p for p in PARTS if not a or p in a]; print(f'self test: {", ".join(todo)}')
     for p in todo:
-        if p in ('words', 'sound', 'tiles'):
+        if p in ('words', 'sound', 'night', 'tiles'):
             try: globals()[p]()
             except ImportError as e: ok(f'{p} can run', False, e)
             continue

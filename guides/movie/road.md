@@ -132,10 +132,11 @@ python3 scripts/master_check.py out/full/film.mov
 - It measures whether two pictures side by side are quicker on this computer. In a heavy scene they are not.
 - **Touch nothing while it runs.** Every shot starts a new Blender, which reads the scenes, `timing.json` and the kit
   again: a change made half way gives a film of two halves. No voice model and no preview beside it.
-- **Show how far it is.** `scripts/film_bar.py`, run from the film folder in a second window, says how much is drawn,
-  how long it still takes, at what hour the film is ready, whether the disk is big enough and whether the computer is
-  hot. It only looks: closing it does not stop the render. The time is honest once every shot has been measured, some
-  minutes in; give `GPU_MAX` to both.
+- **Show how far the whole is.** `scripts/film_bar.py`, run from the film folder in a window the person can see: one bar
+  from the first picture to the finished file, the hour it is ready, every step under it, and a word when the disk gets
+  tight, the computer hot, or nothing new has come. It only looks: closing it does not stop the render. Half of the bar is
+  half of the wait. Give `GPU_MAX` to both. A job in many parts (scenes, bakes, sound, joining) names its steps in
+  `bar.json`, and the bar covers all of them. Open it before they ask.
 - **Overnight it must look after itself.** `RES=2560x1440 scripts/film_night.sh <where the film goes>.mov` does all four
   lines above: it starts again when a shot broke off, eight times at most, then joins, checks and copies the film under
   a name that is not taken yet. The exit codes tell it what happened: `full` ends with 130 when a person stopped it, and

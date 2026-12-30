@@ -42,6 +42,7 @@ import glob, json, os, re, signal, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from plan_render import find_blender, at_once
+import room
 BAD = re.compile(r'^Traceback|^Error|Error: |Shadow buffer full', re.M); POOLS = 'frames/full/pools.json'; FULL = 'Shadow buffer full'; running = set(); lock = threading.Lock(); stop = threading.Event()
 
 RAYS = dict(real=dict(SPP='11', NOISE='.11', VSTEP='5', VMAX='100'), water=dict(SPP='11', NOISE='.11', BOUNCES='10', THROUGH='8'), fire=dict(SPP='10', NOISE='.13', VSTEP='5', VMAX='100'), smoke=dict(SPP='10', NOISE='.14', VSTEP='6', VMAX='80'), flat=dict(SPP='14', NOISE='.05'))
@@ -50,7 +51,11 @@ def shape(size):
     """The size of the pictures: what cut.json asks for (Clock(size='1080x1920') for a phone), or RES; small and glance keep its shape."""
     if size == 'full' or (size == 'glance' and 'RES' in os.environ): return os.environ.get('RES') or cut().get('size', '1920x1080')
     w, h = map(int, cut().get('size', '1920x1080').split('x')); k = {'small': 640, 'draft': 640}.get(size, 480) / max(w, h); return f'{round(w * k / 2) * 2}x{round(h * k / 2) * 2}'
-def have(size, name): return {int(f[:5]) for f in os.listdir(f'frames/{size}/{name}') if re.fullmatch(r'\d{5}\.png', f)} if os.path.isdir(f'frames/{size}/{name}') else set()
+def have(size, name): return {int(f[:5]) for f in os.listdir(f'frames/{size}/{name}') if re.fullmatch(r'\d{5}\.(png|jpg)', f)} if os.path.isdir(f'frames/{size}/{name}') else set()
+def pic(size, name, k):
+    """Where a picture is. An older one may have become a JPEG to make room on the disk (scripts/room.py)."""
+    p = f'frames/{size}/{name}/{k:05d}'; return p + '.jpg' if os.path.exists(p + '.jpg') and not os.path.exists(p + '.png') else p + '.png'
+def drop(size, name, ks): [os.remove(p) for k in ks for e in ('.png', '.jpg') for p in [f'frames/{size}/{name}/{k:05d}{e}'] if os.path.exists(p)]
 def total_have(size, shots, step=1): return sum(len(have(size, n) & set(range(1, f + 1, step))) for n, f in shots)
 def settings(name):
     own = json.load(open('render.json')) if os.path.exists('render.json') else {}; own = {**own.get('*', {}), **own.get(name, {})}; found = json.load(open(POOLS)).get(name, 512) if os.path.exists(POOLS) else 512
@@ -95,7 +100,9 @@ def work(size, jobs, shots, lanes, step=1):
                 j = todo.pop(0)
             draw(size, *j)
     ts = [threading.Thread(target=lane, daemon=True) for _ in range(lanes)]; [t.start() for t in ts]
-    while any(t.is_alive() for t in ts): bar(total_have(size, shots, step), whole, t0, before); time.sleep(3)
+    while any(t.is_alive() for t in ts):
+        bar(total_have(size, shots, step), whole, t0, before); time.sleep(3)
+        if size == 'full' and room.free() < 3: room.make([f'frames/full/{n}' for n, _ in shots], 4)          # a night must not end because a picture could not be saved
     bar(total_have(size, shots, step), whole, t0, before); print()
 
 def faults(size):
@@ -119,7 +126,7 @@ def glance():
 def draft(names):
     """Every picture in Blender's plainest engine. Named shots are drawn anew: their scenes have changed."""
     shots = [(s['name'], s['frames']) for s in cut()['shots'] if not names or s['name'] in names]
-    if names: [os.remove(f'frames/draft/{n}/{k:05d}.png') for n, _ in shots for k in have('draft', n)]
+    if names: [drop('draft', n, have('draft', n)) for n, _ in shots]
     work('draft', [(n, 1, f, 1) for n, f in shots if len(have('draft', n) & set(range(1, f + 1))) < f], shots, int(os.environ.get('LANES') or at_once('eevee')))
     lack = [n for n, f in shots if set(range(1, f + 1)) - have('draft', n)]
     if stop.is_set(): return
@@ -151,7 +158,7 @@ def full():
             if stop.is_set(): return          # a picture cut off by a stop is not a fault
             if 'Traceback' in text or not new <= have('full', n): sys.exit(f'\n{n} could not be drawn: frames/full/log/{n}-first.log')
             if FULL not in text or not more(pool): break
-            pool = more(pool); [os.remove(f'frames/full/{n}/{k:05d}.png') for k in new]          # light may have come through a wall in these
+            pool = more(pool); drop('full', n, new)          # light may have come through a wall in these
         if stop.is_set(): return
         t = took(text); cost[n] = round(sum(t) / len(t), 2) if t else 0; json.dump(cost, open('frames/full/cost.json', 'w'), indent=1); print(f'\r\033[K  {i + 1}/{len(shots)}  {n}: {cost[n]:.1f} s a picture' + (f', shadow memory {pool}' if pool > 512 else ''), end='', flush=True)
     print(); left = [(n, f - len(have('full', n))) for n, f in shots]; alone = sum(cost[n] * k for n, k in left) * 100 / float(os.environ.get('GPU_MAX', 100)); lanes = int(os.environ.get('LANES', 0)); gain = 1.0
@@ -174,13 +181,13 @@ def mend(shots):
     for n, _ in shots:
         log = f'frames/full/log/{n}.log'; dry = starved(open(log, errors='replace').read()) if os.path.exists(log) else []
         while dry and more(settings(n)['pool']) and not stop.is_set():
-            give(n, more(settings(n)['pool'])); print(f"{n}: the memory for shadows was full in {len(dry)} pictures; drawing them again with {settings(n)['pool']} MB", flush=True); [os.remove(p) for p in (f'frames/full/{n}/{k:05d}.png' for k in dry) if os.path.exists(p)]; dry = starved(draw('full', n, dry[0], dry[-1], 1))
+            give(n, more(settings(n)['pool'])); print(f"{n}: the memory for shadows was full in {len(dry)} pictures; drawing them again with {settings(n)['pool']} MB", flush=True); drop('full', n, dry); dry = starved(draw('full', n, dry[0], dry[-1], 1))
 
 def lone(size, name, frames):
     """Pictures unlike what stands before and after them while those two agree: one or two faulty pictures in a row, never a movement."""
     import numpy as np; from PIL import Image
     def gray(k):
-        p = f'frames/{size}/{name}/{k:05d}.png'
+        p = pic(size, name, k)
         if not os.path.exists(p): return None, 0
         try: im = Image.open(p).convert('L')
         except (OSError, SyntaxError): return None, -1          # half a file
@@ -216,12 +223,20 @@ def join(size):
         for k in range(1, s['frames'] + 1):
             if k in got: last = k
             else: held += 1
-            L.append(os.path.abspath(f"frames/{size}/{s['name']}/{last:05d}.png").replace('\\', '/'))
+            L.append(os.path.abspath(pic(size, s['name'], last)).replace('\\', '/'))
     if held and size == 'full': sys.exit(f'pictures missing: {held}; draw them first')
     lst = f'out/{size}/list.txt'; open(lst, 'w', encoding='utf-8').write(''.join("file '%s'\nduration %.7f\n" % (p.replace("'", "'\\''"), 1 / c['fps']) for p in L)); out = f'out/{size}/film.mov'; sound = ['-i', 'sound/film.wav'] if os.path.exists('sound/film.wav') else []
-    look = [x.strip() for x in open('look.txt', encoding='utf-8') if x.strip() and not x.startswith('#')] if os.path.exists('look.txt') else []; head = open(L[0], 'rb').read(24); wh = int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+    look = [x.strip() for x in open('look.txt', encoding='utf-8') if x.strip() and not x.startswith('#')] if os.path.exists('look.txt') else []; head = open(L[0], 'rb').read(24); mixed = len({q[-3:] for q in L}) > 1; wh = int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+    if not L[0].endswith('.png') or mixed: from PIL import Image; wh = Image.open(L[0]).size
     look = [x.replace('{w}', str(wh[0])).replace('{h}', str(wh[1])) for x in look]; chain = ','.join((['format=gbrp', look[0]] if look else []) + ['scale=out_color_matrix=bt709:out_range=tv'] + (['format=yuv420p', look[1]] if len(look) > 1 else []))          # what the lens and the sensor would have done, once, on the finished pictures
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, *sound, '-map', '0:v', *(['-map', '1:a', '-c:a', 'aac', '-b:a', '256k', '-shortest'] if sound else []), '-r', str(c['fps']), '-frames:v', str(len(L)), '-c:v', 'libx264', '-preset', 'medium', '-crf', os.environ.get('CRF', '14' if size == 'full' else '16'), '-pix_fmt', 'yuv420p', '-tag:v', 'avc1', '-vf', chain, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', out], check=True)
+    source = ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{wh[0]}x{wh[1]}', '-r', str(c['fps']), '-i', '-'] if mixed else ['-f', 'concat', '-safe', '0', '-i', lst]          # two kinds of file cannot stand in one list: they are read here and handed over
+    cmd = ['ffmpeg', *([] if mixed else ['-nostdin']), '-v', 'error', '-y', *source, *sound, '-map', '0:v', *(['-map', '1:a', '-c:a', 'aac', '-b:a', '256k', '-shortest'] if sound else []), '-r', str(c['fps']), '-frames:v', str(len(L)), '-c:v', 'libx264', '-preset', 'medium', '-crf', os.environ.get('CRF', '14' if size == 'full' else '16'), '-pix_fmt', 'yuv420p', '-tag:v', 'avc1', '-vf', chain, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', out]
+    if mixed:
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE); read = lambda q: Image.open(q).convert('RGB').tobytes()
+        with ThreadPoolExecutor(4) as many:
+            for i in range(0, len(L), 16): [p.stdin.write(b) for b in many.map(read, L[i:i + 16])]
+        p.stdin.close(); p.wait() and sys.exit('ffmpeg could not write the film')
+    else: subprocess.run(cmd, check=True)
     print(f'{out}: {len(L)} pictures' + (f', {held} not drawn and held' if held else '') + ('' if sound else ', no sound yet (sound/film.wav)'))
 
 def sheet(size):
@@ -231,7 +246,7 @@ def sheet(size):
     def tile(j):
         s, q, side = j; k = min(sorted(have(size, s['name'])) or [0], key=lambda k: abs(k - max(1, s['frames'] * q))); t = s['start'] + k / c['fps']; m = Image.new('RGB', (480, 270), (60, 0, 0)); note = 'not drawn'
         if k:
-            p = Image.open(f"frames/{size}/{s['name']}/{k:05d}.png").convert('RGB'); w, h = p.size; note = f'{k}  {int(t // 60)}:{t % 60:04.1f}' + ('' if side is None else ('  left', '  right')[side]); m = p.resize((480, 270), Image.BOX) if side is None else p.crop((side * (w - 480), (h - 270) // 2, side * (w - 480) + 480, (h + 270) // 2))
+            p = Image.open(pic(size, s['name'], k)).convert('RGB'); w, h = p.size; note = f'{k}  {int(t // 60)}:{t % 60:04.1f}' + ('' if side is None else ('  left', '  right')[side]); m = p.resize((480, 270), Image.BOX) if side is None else p.crop((side * (w - 480), (h - 270) // 2, side * (w - 480) + 480, (h + 270) // 2))
         ImageDraw.Draw(m).text((6, 4), f"{s['name']} {note}", fill=(255, 220, 0)); return m
     for what, jobs in (('sheet', [(s, q, None) for s in c['shots'] for q in (.22, .80)]), ('close', [(s, .5, side) for s in c['shots'] for side in (0, 1)] if size == 'full' else [])):
         with ThreadPoolExecutor(4) as many: M = list(many.map(tile, jobs))
@@ -242,7 +257,7 @@ def redraw(size, which):
     for w in which:
         n, ks = w.split(':')
         for k in map(int, ks.split(',')):
-            p = f'frames/{size}/{n}/{k:05d}.png'; os.path.exists(p) and os.remove(p); text = draw(size, n, k, k, 1, '-again'); print(f'{n} {k}: ' + ('drawn' if os.path.exists(p) else 'FAILED') + (', shadow memory still full: raise "pool" in render.json' if FULL in text else ''))
+            p = f'frames/{size}/{n}/{k:05d}.png'; drop(size, n, [k]); text = draw(size, n, k, k, 1, '-again'); print(f'{n} {k}: ' + ('drawn' if os.path.exists(p) else 'FAILED') + (', shadow memory still full: raise "pool" in render.json' if FULL in text else ''))
 
 def halt(*_):
     stop.set()

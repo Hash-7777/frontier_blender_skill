@@ -53,7 +53,7 @@ Go through this list. Each line was learned from a fault that was found too late
 4. **The same engine for the test as for the film.** A quick engine draws drops as diamonds, and somebody then looks for a fault the film never had.
 5. **Colors in the engine of the film.** Its tone curve bends a bright red toward orange. Draw three or four versions of the main color in one run, changing only the material, and choose there.
 6. **The slowest shot measured, not the average one.** Multiply, say the hours, and offer what would make it shorter: `quick()` as the last line before `go()` (`blender/quick.py`), fewer steps in smoke, fewer passes where nothing is soft. A quality test needs a reference drawn the old, careful way, or it favors the new settings.
-7. **Room on the disk, the charger in, one Blender, nothing else open.** Then `film_night.sh`, and a bar the person can look at.
+7. **Room on the disk, the charger in, one Blender, nothing else open.** Then `film_night.sh`, and `film_bar.py` in a window the person can look at.
 
 ## After it
 

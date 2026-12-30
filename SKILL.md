@@ -61,7 +61,7 @@ Draw a still in seconds. Say what a photographer would object to. Repair the wor
 
 - One object, one still, one look. One Blender at a time on a small computer.
 - Every value follows from the number of the picture, so any picture can be drawn again.
-- Nothing long before a yes, nothing over a minute without its progress and an honest time. Never write over what was delivered.
+- Nothing long before a yes, nothing over a minute without its bar and an honest hour (`scripts/film_bar.py`, for any long job). Never write over what was delivered.
 - `notes.md` in the work folder: decided, open, next.
 - At the end two lines: what is finished, what was not checked.
 

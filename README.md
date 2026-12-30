@@ -33,7 +33,27 @@ Teasers, trailers, launch films, title sequences, creatures, loops. With a story
 | **A person behind the lens** | steps, breath, weight, a glance over the shoulder, instead of a camera on rails |
 | **Light with a reason** | lamps that die like a wire that cools, dust you can see the light in, a grade like a print |
 | **Sound with a cause** | every step, crack and breath at its true angle and distance, in a hall, a room or a field |
-| **A night that ends well** | ray traced films on a small computer, with honest hours told before the start |
+| **Music that knows the scene** | an orchestra in one file: dread dark and slow, terror bright and torn, and nothing at all before the blow |
+| **A night that ends well** | ray traced films on a small computer, one live bar for the whole job, and room made on the disk before it runs out |
+
+### You always know how long
+
+One bar for the whole job, from the first picture to the finished file. Half of the bar is half of the wait.
+
+```
+DON'T TYPE IT, the whole film
+
+████████████████████████████████████░░░░░░░░░░  77.6 %
+ready about 20:02, in 1 h 15 min
+
+done     opening and horror story       ████████████  3096 of 3096
+now      his room with the credits      ░░░░░░░░░░░░  2 of 576
+waiting  music and voices               ░░░░░░░░░░░░  0 of 5
+waiting  joining the film               ░░░░░░░░░░░░  0 of 4356
+waiting  phone copy and checks          ░░░░░░░░░░░░  0 of 1
+```
+
+`python3 $SKILL/scripts/film_bar.py` looks at a film by itself, and at any other long job that names its steps: bakes, assets, sound. It warns when the disk gets tight, and closing it never stops the work.
 
 ### Matter is a decision
 
@@ -150,7 +170,7 @@ Check this model and tell me why my game got slow.
 A hundred pages of craft would drown any model. So the front page is one page. From there a small helper hands over the pages for this one job, in the order of the work, and leaves the rest closed.
 
 ```
-python3 $SKILL/scripts/pick.py plan movie creature house sound
+python3 $SKILL/scripts/pick.py plan movie creature house music
 python3 $SKILL/scripts/pick.py plan game street plants
 ```
 
@@ -164,13 +184,13 @@ Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions 
 SKILL.md        the front door: ask, pick, walk one road, look again
 AGENTS.md       the same skill for every model
 blender/        the kit: light, lens, matter, clay, physics, people, water, wind, light, dirt, fire, effects, plants, streets, game
-scripts/        the picker, clock, draft, render, sound, voice, grade, checks, game assets, surfaces, costs, effect sheets
+scripts/        the picker, clock, draft, render, live bar, sound, orchestra, voice, grade, checks, game assets, surfaces, costs, effect sheets
 guides/         the questions, then craft for both roads, movie, game: every guide is one step
 showcase/       finished clips and their source
 template/       the film and the asset every new work begins with
 ```
 
-`python3 scripts/self_test.py` holds the whole kit against known answers: a box whose weight is known, a walk whose speed is known, a sound that has to come from the left.
+`python3 scripts/self_test.py` holds the whole kit against known answers: a box whose weight is known, a walk whose speed is known, a sound that has to come from the left, a bar that has to tell the truth.
 
 <br>
 

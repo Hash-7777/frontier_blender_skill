@@ -7,7 +7,7 @@
 #
 # Ctrl-C stops it and nothing starts again by itself; the same command later goes on from the last picture. Edit nothing
 # in the film folder or the kit while it runs. TRIES=8 how often, PYTHON=python3 which one, CRF=14 how fine the file is.
-# In a second window: GPU_MAX=90 python3 <skill>/scripts/film_bar.py
+# In a second window, one bar for the whole night: GPU_MAX=90 python3 <skill>/scripts/film_bar.py
 K="$(cd "$(dirname "$0")" && pwd)"; PY="${PYTHON:-python3}"; T="$1"; [ -n "${RES:-}" ] && export RES; export GPU_MAX="${GPU_MAX:-90}" LANES="${LANES:-1}"
 [ -n "$T" ] && [ -f cut.json ] || { sed -n '2,9p' "$0"; exit 2; }
 [ -d "$(dirname "$T")" ] || { echo "there is no folder $(dirname "$T")"; exit 2; }

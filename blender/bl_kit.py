@@ -112,7 +112,7 @@ def go(name, before=None):
     plan = fitted(name) if os.environ.get('SPP', 'auto') == 'auto' else {}
     for f in todo:
         p = os.path.join(out, f'{name}-{f:04d}.png' if mode == 'stills' else f'{f:05d}.png')
-        if mode == 'frames' and os.path.exists(p): continue
+        if mode == 'frames' and (os.path.exists(p) or os.path.exists(p[:-3] + 'jpg')): continue          # room.py keeps old ones smaller
         if mode == 'frames' and plan.get('careful') is not None: s.eevee.taa_render_samples = s.cycles.samples = plan['samples'] if any(a <= f <= b for a, b in plan['careful']) else min(plan['light'], plan['samples'])
         t = time.time(); before and before(f); s.frame_set(f); s.render.filepath = p + '.part.png'; bpy.ops.render.render(write_still=True)
         os.replace(p + '.part.png', p); d = time.time() - t; say_first(); print(f'SHOT {name} frame {f}: {d:.1f} s', flush=True); rest(d)

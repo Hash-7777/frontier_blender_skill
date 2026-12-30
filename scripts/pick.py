@@ -23,8 +23,9 @@ TOPICS = dict(
     fire=('movie', 3, 'blasts, flames, smoke', ['game/effects'], ['fire', 'effect'], ['flipbook.py'], ''),
     letters=('movie', 4, 'titles, end cards, credits', ['movie/ending'], ['matter'], [], 'neon'),
     sound=('movie', 5, 'score, steps, rooms, the mix', ['movie/sound'], [], ['sound_kit.py', 'sound_place.py'], ''),
+    score=('movie', 5, 'music for every scene: dread, chase, silence, relief', ['movie/music', 'movie/sound'], [], ['players.py', 'sound_kit.py'], ''),
     voice=('movie', 5, 'a narrator, or something that should not speak', ['movie/voices'], [], ['voice.py'], ''),
-    night=('movie', 7, 'the long render, and what to check before it', ['movie/drafts', 'movie/night'], [], ['render_film.py'], ''),
+    night=('movie', 7, 'the long render, and what to check before it', ['movie/drafts', 'movie/night'], [], ['render_film.py', 'film_bar.py', 'room.py'], ''),
     posting=('movie', 8, 'title, thumbnail, description', ['movie/release'], [], ['thumb.py', 'post_check.py'], ''),
     prop=('game', 2, 'one thing, light and baked, with a report', ['game/budgets', 'game/mesh', 'game/textures'], ['game'], ['game_asset.py'], 'lantern'),
     far=('game', 4, 'copies for the distance', ['game/lods'], ['game'], [], ''),
@@ -45,7 +46,7 @@ TOPICS = dict(
     speed=('game', 7, 'it got slow; what a picture costs', ['game/running', 'game/speed'], [], ['game_cost.py'], ''),
     faults=('game', 1, 'what is wrong with this screenshot', ['game/faults'], [], ['game_look.py'], ''),
     export=('game', 8, 'the file, read back', ['game/export'], ['game'], ['game_asset.py'], ''))
-SAME = dict(moon='light', portal='doors', door='doors', film='movie', video='movie', teaser='movie', asset='game', model='prop', object='prop', monster='creature', animal='creature', tree='plants', trees='plants', leaves='plants', flowers='plants', grass='plants', sea='water', rain='water', ocean='water', river='water', city='street', town='street', egypt='street', house='house', room='house', hall='house', title='letters', credits='letters', text='letters', music='sound', slow='speed', fps='speed', performance='speed', ugly='faults', smoke='fire', explosion='fire', sun='light', fog='light', rays='light', grade='color', rust='dirt', decals='dirt', edges='dirt', car='shapes', product='brand', logo='brand', walk='person', level='world', kit='world', map='world', character='bones', animation='motion')
+SAME = dict(moon='light', portal='doors', door='doors', film='movie', video='movie', teaser='movie', asset='game', model='prop', object='prop', monster='creature', animal='creature', tree='plants', trees='plants', leaves='plants', flowers='plants', grass='plants', sea='water', rain='water', ocean='water', river='water', city='street', town='street', egypt='street', house='house', room='house', hall='house', title='letters', credits='letters', text='letters', music='score', horror='score', suspense='score', orchestra='score', bar='night', progress='night', disk='night', slow='speed', fps='speed', performance='speed', ugly='faults', smoke='fire', explosion='fire', sun='light', fog='light', rays='light', grade='color', rust='dirt', decals='dirt', edges='dirt', car='shapes', product='brand', logo='brand', walk='person', level='world', kit='world', map='world', character='bones', animation='motion')
 words = lambda t: len(re.findall(r'\S+', t))
 def page(p):
     p = p.replace('.md', ''); p = p.split('guides/')[-1]; q = [os.path.join(TOP, 'guides', p + '.md')] + [os.path.join(TOP, 'guides', d, p + '.md') for d in ('craft', 'movie', 'game')]; f = next((x for x in q if os.path.exists(x)), None); f or sys.exit(f'no page "{p}"'); return f, open(f).read()

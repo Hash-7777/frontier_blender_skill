@@ -1,6 +1,6 @@
 # Sound
 
-Half of what people call production value is heard. `scripts/sound_kit.py` holds the players: struck things, strings, choir, piano, bass, drums, rain, cloth, impacts, a room and a master. It holds no piece, on purpose. Write a new one for every film.
+Half of what people call production value is heard. `scripts/sound_kit.py` holds the players: struck things, strings, choir, piano, bass, drums, rain, cloth, impacts, a room and a master. It holds no piece, on purpose. Write a new one for every film. For suspense, dread, a chase, relief: `guides/movie/music.md` and its players.
 
 ## Compose for this film
 
@@ -57,8 +57,12 @@ s.save('sound/film.wav')
 Voices computed from tones failed three times: "a computer", "a motor bike". Real throats worked at once.
 
 - **Why it was an engine:** low, even pulses that slide up and down. A scream is high (400 Hz to 2 kHz) and torn. Measure it: `engine(x)` in `sound_place.py` finds an even beat between 8 and 60 a second. Over .42 it goes back; good ones stay near .2. The same test finds planks and clicks that fall in an even row.
+- **A voice is a pitch that moves.** One made of air and tearing alone measures loud, and people say "I hear no voice". Let something that sings lead every cry, let it lose hold only at its top. `sings(x)` in `sound_place.py` says how much of it is pitch: under .4 it is weather.
+- **Heard early and often.** A creature that is silent for the first minute has no voice, whatever it does later. Once in every place, each time nearer, once through a wall. Music and room step back for it as they do for a person.
+- **On a phone.** `python3 scripts/sound_place.py heard voice.wav rest.wav` holds the voice against everything else, only in what a phone can play. Under 3 dB it is hidden, 6 and more is clear.
 - **One voice is a team:** a body for size, a middle that is wet and torn, a top that screams, air. They start and stop at different times, and nobody can name the source.
 - **Speed is size:** half speed is a throat twice as long. Below a third one hears the machine.
+- **Losing control has no beat.** Torn places of any length, some left out. A steady flutter is the motor again.
 - **Tear** is uneven noise between 40 and 95 a second, never an even wobble. The voice breaks over by three to five half tones, about half way.
 - **A hill, not a wall:** up in 35 thousandths, a dip before the break, a second top, a fall.
 - Longer first, then bent. The other way round it is chopped to pieces.

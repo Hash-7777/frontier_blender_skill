@@ -7,6 +7,7 @@ A first ending had a night sky, a drawn house and large keys at sunset. Rich, co
 - **One idea a line.** Credits are scenes, each with its own small event.
 - **One walk, no cuts:** down the hall, through the last door into its light, to the desk, into the glass.
 - **The last line answers the title,** in the same place the title stood.
+- **Ask how they want to be let go:** with a last fright, with a question, or in peace. It changes picture, sound and words together (`guides/movie/music.md`). The last words may answer the first: the film begins with "what should I build?" and ends with "what will you build?".
 - **Then stop.** The attack is cut off together with the picture. The silence after it is the scare, or the smile.
 
 ## Many places in one walk

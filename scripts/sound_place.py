@@ -12,6 +12,11 @@
 
     engine(x)   (beat, times a second, middle in hertz): is there one even beat in a growl or a snarl? Over .42 it sounds like a motor, not like a throat. Break the beat up.
 
+    heard(voice, rest)   [(from, to, dB)]: how far a voice stands over everything else, only in what a phone can play. Under 3 it is hidden, 6 and more is clear.
+    sings(x)      0 to 1: how much of it is a pitch. A voice that is all air and tearing is measured loud and still nobody hears a voice; .5 and more is a throat
+
+    python3 sound_place.py heard voice.wav rest.wav      the same for two files of the same length
+
 Which loudness for what, from quiet to loud: a breath -34, steps -30, a door -24, a voice -20, a scare -10. Needs numpy and scipy."""
 import os, sys
 import numpy as np
@@ -56,7 +61,25 @@ def engine(x):
         if 0 < k < len(seg) - 1 and seg[k] > best: best = float(seg[k]); at = fs / (lo + k)
     X = np.abs(np.fft.rfft(x)) ** 2; f = np.fft.rfftfreq(len(x), 1 / SR); m = f > 30; return round(best, 2), round(at), round(float(np.exp((np.log(f[m]) * X[m]).sum() / (X[m].sum() + 1e-12))))
 
-if __name__ == '__main__':          # a listening test: a knock walks round the head in every place
+def heard(voice, rest, step=.25, floor=-42):
+    m = lambda x: band((x.mean(1) if x.ndim == 2 else np.asarray(x, 'f8')), 500, 6000); H = int(step * SR); lv = lambda x: 10 * np.log10((x[:len(x) // H * H].reshape(-1, H) ** 2).mean(1) + 1e-9); a, b = lv(m(voice)), lv(m(rest)); n = min(len(a), len(b)); out, k = [], 0
+    while k < n:
+        if a[k] > floor:
+            j = k
+            while j + 1 < n and a[j + 1] > floor: j += 1
+            i = k + int(np.argmax(a[k:j + 1])); out.append((round(k * step, 2), round((j + 1) * step, 2), round(float(a[i] - b[i]), 1))); k = j
+        k += 1
+    return out
+def sings(x):
+    x = band(x.mean(1) if x.ndim == 2 else np.asarray(x, 'f8'), 70, 6000); n = int(.04 * SR); w = np.hanning(n); own = np.fft.irfft(np.abs(np.fft.rfft(w, 4 * n)) ** 2)[:n // 2]; own = own / own[0]; P, E = [], []
+    for i in range(0, len(x) - n, n // 2): r = np.fft.irfft(np.abs(np.fft.rfft(x[i:i + n] * w, 4 * n)) ** 2)[:n // 2]; E.append(r[0]); P.append(min(1.0, float((r / (own + 1e-9) / (r[0] + 1e-12))[SR // 1500:SR // 80].max())))
+    return round(float(np.median(np.array(P)[np.array(E) >= np.median(E)])), 2) if P else 0.0
+
+if __name__ == '__main__' and sys.argv[1:2] == ['heard']:
+    import wave
+    def rd(p): w = wave.open(p); return np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, w.getnchannels()).mean(1) / 32768
+    for a, b, d in heard(rd(sys.argv[2]), rd(sys.argv[3])): print(f'{a:7.2f} to {b:7.2f} s   {d:+5.1f} dB   ' + ('hidden' if d < 3 else 'clear' if d >= 6 else 'just heard'))
+elif __name__ == '__main__':          # a listening test: a knock walks round the head in every place
     import wave
     t = np.arange(int(.12 * SR)) / SR; knock = np.sin(2 * np.pi * 180 * t) * np.exp(-t / .02) + band(np.random.default_rng(1).standard_normal(len(t)), 600, 3000) * np.exp(-t / .006) * .5; out = []
     for p in PLACE:
