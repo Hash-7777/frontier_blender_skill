@@ -60,7 +60,7 @@ python3 $SKILL/scripts/game_asset.py new lantern
 cd lantern && python3 $SKILL/scripts/game_asset.py make
 ```
 
-One command, under a minute: light model, even texture net, baked maps, far copies, colliders, weight, files for four kinds of engine, and a report. Nothing in it is a guess.
+`$SKILL` is the folder you are looking at. One command, under a minute: light model, even texture net, baked maps, far copies, colliders, weight, files for four kinds of engine, and a report. Nothing in it is a guess.
 
 | | |
 |---|---|
@@ -130,7 +130,7 @@ SKILL.md        the front door: two roads, twelve laws
 AGENTS.md       the same skill for every model
 blender/        the kit: light, lens, matter, clay, physics, people, water, fire, effects, game
 scripts/        clock, draft, render, sound, voice, checks, delivery, game assets, effect sheets
-guides/     craft for both roads, movie, game: every guide is one step
+guides/         craft for both roads, movie, game: every guide is one step
 showcase/       finished clips and their source
 template/       the film and the asset every new work begins with
 ```
