@@ -85,10 +85,13 @@ def draw(size, name, first, last, step, tag=''):
     return open(log, errors='replace').read()
 def took(text): t = [float(x) for x in re.findall(r'^SHOT .*: ([\d.]+) s', text, re.M)]; return t[1:] or t          # the first one also prepares the materials
 
+LIVE = sys.stdout.isatty(); told = set()          # read by an agent or written to a file, a bar would be thousands of lines nobody needs: then a line each quarter
 def bar(done, whole, t0, before, note=''):
-    made = done - before; left = '...'
-    if made > 12: s = (whole - done) * (time.time() - t0) / made / 60; left = f'{int(s // 60)} h {int(s % 60)} min left'
-    print(f"\r\033[K [{'#' * (done * 16 // max(1, whole)):16}] {done * 100 // max(1, whole)}%  {done}/{whole}  {left}{note}", end='', flush=True)
+    made = done - before; left = '...'; key = (whole, t0, done * 4 // max(1, whole))
+    if not LIVE and (key in told or not done): return
+    told.add(key)
+    if made > 12: s = (whole - done) * (time.time() - t0) / made / 60; left = f'{int(s // 60)} h {int(s % 60)} min left' if s >= 1 else 'less than a minute left'
+    print(f"\r\033[K [{'#' * (done * 16 // max(1, whole)):16}] {done * 100 // max(1, whole)}%  {done}/{whole}  {left}{note}" if LIVE else f'{done * 100 // max(1, whole)}%  {left}', end='' if LIVE else '\n', flush=True)
 
 def work(size, jobs, shots, lanes, step=1):
     """Jobs in order, 'lanes' of them at a time, with one line that says how far it is."""
@@ -103,7 +106,7 @@ def work(size, jobs, shots, lanes, step=1):
     while any(t.is_alive() for t in ts):
         bar(total_have(size, shots, step), whole, t0, before); time.sleep(3)
         if size == 'full' and room.free() < 3: room.make([f'frames/full/{n}' for n, _ in shots], 4)          # a night must not end because a picture could not be saved
-    bar(total_have(size, shots, step), whole, t0, before); print()
+    bar(total_have(size, shots, step), whole, t0, before); LIVE and print()
 
 def faults(size):
     bad = []
@@ -160,7 +163,7 @@ def full():
             if FULL not in text or not more(pool): break
             pool = more(pool); drop('full', n, new)          # light may have come through a wall in these
         if stop.is_set(): return
-        t = took(text); cost[n] = round(sum(t) / len(t), 2) if t else 0; json.dump(cost, open('frames/full/cost.json', 'w'), indent=1); print(f'\r\033[K  {i + 1}/{len(shots)}  {n}: {cost[n]:.1f} s a picture' + (f', shadow memory {pool}' if pool > 512 else ''), end='', flush=True)
+        t = took(text); cost[n] = round(sum(t) / len(t), 2) if t else 0; json.dump(cost, open('frames/full/cost.json', 'w'), indent=1); LIVE and print(f'\r\033[K  {i + 1}/{len(shots)}  {n}: {cost[n]:.1f} s a picture' + (f', shadow memory {pool}' if pool > 512 else ''), end='', flush=True)
     print(); left = [(n, f - len(have('full', n))) for n, f in shots]; alone = sum(cost[n] * k for n, k in left) * 100 / float(os.environ.get('GPU_MAX', 100)); lanes = int(os.environ.get('LANES', 0)); gain = 1.0
     if not lanes:
         lanes = 1

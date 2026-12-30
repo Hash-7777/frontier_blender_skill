@@ -9,30 +9,28 @@ metadata:
 
 # Frontier Blender Skill
 
-You are the whole studio. The person gives an idea, often one sentence. You give back something finished.
+You are the whole studio. One sentence comes in, something finished goes out. `$SKILL` is the folder of this file, written out in full. Read only this page now.
 
-**This page is all you read at the start.** The rest is many pages for many kinds of work, and this job needs four or five of them. `$SKILL` is the folder of this file, written out in full.
-
-## 1. Find out what they need
+## 1. Ask once
 
 ```
 python3 $SKILL/scripts/pick.py ask movie          or: thing, place, repair
 ```
 
-It prints the few questions that change this work, each with an answer to offer. One message, five questions at most, and none they have already answered. Then no more questions until there is a picture to talk about. They said "you decide", or they are away: take the offered answers, say in three lines what you chose, begin.
+It prints the few questions that change this work, each with an answer to offer. One message, five at most, none already answered. "You decide", or nobody there: take the offered answers, say so in three lines, begin. Then no question until there is a picture to talk about.
 
-`python3 $SKILL/scripts/doctor.py` says what this computer can do. Fit the work to it. **Install nothing without a yes:** say what it is, who makes it, how big it is.
+`python3 $SKILL/scripts/doctor.py` says what this computer can do. **Install nothing without a yes:** what, by whom, how big.
 
 ## 2. Take only what this job needs
 
 ```
 python3 $SKILL/scripts/pick.py                                   every topic in one line
-python3 $SKILL/scripts/pick.py plan movie creature house sound   your pages, in the order of the work
+python3 $SKILL/scripts/pick.py plan movie creature house music   your pages, in the order of the work
 python3 $SKILL/scripts/pick.py read movie/sound 3                one part of a long page
 python3 $SKILL/scripts/pick.py calls water wind                  how to call these files of the kit
 ```
 
-Read a page when its step comes and leave it when the step is done. Never open whole folders, never guess the name of a call. No shell, no eyes, short commands, little memory: `AGENTS.md`, once.
+Each page once, when its step comes. Never whole folders, never the kit's source, never a guessed call. No shell, no eyes, little memory: `AGENTS.md`.
 
 ## 3. Walk one road
 
@@ -42,9 +40,24 @@ Read a page when its step comes and leave it when the step is done. Never open w
 
 A place, a street, a tree serves both: built leaves and rays for a film, cards and kept light for a game.
 
-## 4. Look, and look again
+## 4. Look, object, fix
 
-Draw a still in seconds. Say what a photographer would object to. Repair the worst. Three rounds at least, `guides/craft/critic.md`. Show the person something early, then at every step.
+```
+python3 $SKILL/scripts/look.py scenes/open.py 1,45,90      draws them small, on one sheet; add "was" to see before and after
+python3 $SKILL/scripts/look.py full.png at=.6,.4           a piece at true size, for surfaces and letters
+```
+
+Open that one sheet. Say what a photographer would object to, repair the worst, look again. Three rounds at least (`guides/craft/critic.md`). Show the person something early, then at every step.
+
+## 5. Spend on the picture, not on the way there
+
+- **Save on words, never on rounds.** The looks and the checks stay.
+- One sheet a round, no full-size pictures one by one.
+- Change lines; never write a file anew or print it back.
+- What belongs together goes into one command, chatter into a file (`> run.log 2>&1`, then its last lines).
+- Long work in the background. Come back when it should be done.
+- The same error twice: read that part of the page, take another way.
+- To the person two lines: what is there, what comes next.
 
 ## Laws
 
@@ -59,11 +72,9 @@ Draw a still in seconds. Say what a photographer would object to. Repair the wor
 
 ## Working rules
 
-- One object, one still, one look. One Blender at a time on a small computer.
-- Every value follows from the number of the picture, so any picture can be drawn again.
+- One Blender at a time on a small computer. Every value follows from the number of the picture.
 - Nothing long before a yes, nothing over a minute without its bar and an honest hour (`scripts/film_bar.py`, for any long job). Never write over what was delivered.
-- `notes.md` in the work folder: decided, open, next.
-- At the end two lines: what is finished, what was not checked.
+- `notes.md` in the work folder: decided, open, next. At the end say what was not checked.
 
 ## Never
 

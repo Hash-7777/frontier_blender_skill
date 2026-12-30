@@ -16,8 +16,8 @@ This skill is plain text and plain Python. It needs no special product and no pl
 
 | | Then |
 |---|---|
-| Yes | open every still you draw. `guides/craft/critic.md` is your loop |
-| Yes, but small ones only | draw 640x360, then cuts of the important place at full size. Never judge surfaces from a small picture |
+| Yes | one sheet a round: `python3 scripts/look.py scenes/open.py 1,45,90`, then open `out/look.jpg`. `guides/craft/critic.md` is your loop |
+| Surfaces, letters, faces | never judged from a small picture: `look.py full.png at=.6,.4` cuts the place out at its true size |
 | No | say so once. Then measure: `game.facts`, `game.check`, `game.distance`, the brightness of the subject against its background, the smallest distance between things that should touch. Show the person a still at every step and ask one exact question about it |
 
 Never describe a picture you did not open.
@@ -35,7 +35,7 @@ If your shell forgets the folder or its variables between commands, write every 
 | a large context | `SKILL.md`, then what `python3 scripts/pick.py plan ...` names for this job, `guides/craft/kit.md` before the first scene, and the one showcase scene nearest in technique |
 | a small one | the same, one page a step, long pages by their parts (`pick.py read movie/sound 3`). Keep `notes.md` and trust it more than your memory |
 
-More room is no reason to read more. What does not belong to this job makes the work worse.
+More room is no reason to read more. What does not belong to this job makes the work worse. The scripts are quiet when no window is there; keep the chatter of other programs in a file and read its last lines.
 
 Do not guess the name of a call: every file in `blender/` and `scripts/` begins with its instructions. Blender's own calls change between versions; when one fails, ask Blender (`dir()`, `help()`), not your memory.
 

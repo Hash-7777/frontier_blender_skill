@@ -4,7 +4,7 @@
 is ready, every step under it, whether the disk is big enough, whether a Mac is hot, and whether nothing has come for a while.
 
   cd <film folder>; python3 <skill>/scripts/film_bar.py            Ctrl-C closes the bar, never the work
-  python3 <skill>/scripts/film_bar.py once                         the same, printed once
+  python3 <skill>/scripts/film_bar.py once                         the same, printed once; so it is wherever there is no window
 
 A film with a cut.json (scripts/render_film.py full) needs nothing more; GPU_MAX is the one the render was started with.
 Any other long job, a film in many parts, a row of bakes, a set of game assets, says its steps in bar.json:
@@ -75,7 +75,7 @@ def text(q):
     return L
 if __name__ == '__main__':
     if not os.path.exists('cut.json') and not os.path.exists('bar.json'): sys.exit(__doc__)
-    if sys.argv[1:] == ['once']: print('\n'.join(' ' + l for l in text(look()))); sys.exit()
+    if sys.argv[1:] == ['once'] or not sys.stdout.isatty(): print('\n'.join(' ' + l for l in text(look()))); sys.exit()
     os.name == 'nt' and os.system(''); print('\033[2J', end='')
     try:
         while True:

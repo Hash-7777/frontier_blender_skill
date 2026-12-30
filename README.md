@@ -167,12 +167,20 @@ Check this model and tell me why my game got slow.
 
 ## It reads only what your job needs
 
-A hundred pages of craft would drown any model. So the front page is one page. From there a small helper hands over the pages for this one job, in the order of the work, and leaves the rest closed.
+A hundred pages of craft would drown any model, and every word read is paid for. So the front page is one page, a small helper hands over the pages for this one job, in the order of the work, and the rest stays closed.
 
 ```
 python3 $SKILL/scripts/pick.py plan movie creature house music
 python3 $SKILL/scripts/pick.py plan game street plants
 ```
+
+The same thrift while it works: the scripts say one line instead of a log, an error comes as the error and its line, and a round of looking is one small sheet instead of a row of large pictures.
+
+```
+python3 $SKILL/scripts/look.py scenes/open.py 1,45,90
+```
+
+What is saved there is spent where it shows: on more rounds with the critic.
 
 ## Any frontier model
 
@@ -184,7 +192,7 @@ Plain text, plain Python, no plug-in. `AGENTS.md` asks the model five questions 
 SKILL.md        the front door: ask, pick, walk one road, look again
 AGENTS.md       the same skill for every model
 blender/        the kit: light, lens, matter, clay, physics, people, water, wind, light, dirt, fire, effects, plants, streets, game
-scripts/        the picker, clock, draft, render, live bar, sound, orchestra, voice, grade, checks, game assets, surfaces, costs, effect sheets
+scripts/        the picker, one-sheet look, clock, draft, render, live bar, sound, orchestra, voice, grade, checks, game assets, surfaces, costs, effect sheets
 guides/         the questions, then craft for both roads, movie, game: every guide is one step
 showcase/       finished clips and their source
 template/       the film and the asset every new work begins with

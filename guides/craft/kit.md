@@ -1,6 +1,6 @@
 # The kit on one page
 
-Every file in `blender/` begins with its own instructions. `python3 -c "import ast,sys; print(ast.get_docstring(ast.parse(open(sys.argv[1]).read())))" blender/sculpt.py` prints one; read it before the first call and never guess a name.
+Every file in `blender/` begins with its own instructions. `python3 $SKILL/scripts/pick.py calls sculpt` prints them; read them before the first call, never the source, and never guess a name.
 
 A scene builds a place, moves a few things and ends with `go('name')`. Meters, seconds, degrees for lenses, Z is up, -Y is toward the lens.
 
@@ -21,6 +21,8 @@ go('drop')
 ```
 
 ## Draw it
+
+`python3 $SKILL/scripts/look.py scenes/drop.py 1,45,90` draws, lays them on one sheet (`out/look.jpg`) and names only what broke. What it runs in Blender:
 
 ```
 stills 1,45,90      quick looks, into stills/          frames 1 90 3      every third picture, then "frames 1 90" for the rest

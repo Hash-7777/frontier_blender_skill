@@ -57,13 +57,13 @@ def ask(kind):
     kind = dict(film='Movie', movie='Movie', game='Game thing', thing='Game thing', prop='Game thing', place='Place', street='Place', world='Place', repair='Repair', slow='Repair', fix='Repair').get(kind, 'Movie'); P = parts(page('ask')[1]); print(P[0][1].strip() + '\n\n' + next(t for h, t in P if h.startswith(kind)).strip())
 def plan(want):
     want = [w for q in want for w in re.split(r'[\s,]+', q) if w]; want = [SAME.get(w.lower(), w.lower()) for w in want]; road = next((w for w in want if w in ('movie', 'game')), None); T = list(dict.fromkeys(w for w in want if w in TOPICS)); odd = [w for w in want if w not in TOPICS and w not in ('movie', 'game')]; road = road or ('game' if any(TOPICS[t][0] == 'game' for t in T) else 'movie'); odd and print('no topic called ' + ', '.join(odd) + '; "pick.py" alone lists them\n'); seen, tot = set(), 0
-    print(f'The {road} road. Read each page when its step comes, not before.\n'); rows = [(0, 'the way', [f'{road}/road'], [], [], '')] + sorted([(TOPICS[t][1], t, *TOPICS[t][3:]) for t in T], key=lambda r: r[0]) + [(9, 'the critic, at every picture', ['craft/critic'], [], [], '')]
+    print(f'The {road} road. Read each page when its step comes, not before.\n'); rows = [(0, 'the way', [f'{road}/road'], [], [], '')] + sorted([(TOPICS[t][1], t, *TOPICS[t][3:]) for t in T], key=lambda r: r[0]) + [(9, 'the critic, at every picture', ['craft/critic'], [], ['look.py'], '')]
     for step, name, pages, kit, scripts, show in rows:
         for p in pages:
             if p in seen: continue
             seen.add(p); f, t = page(p); n = words(t); big = n > 1000; tot += min(n, 350) if big else n; print(f'  {name:28} guides/{p}.md   {n} words' + ('   long: "pick.py read %s <part>" gives one part' % p if big else ''))
-        kit = [k for k in kit if k not in seen]; seen.update(kit); kit and print(f'  {"":28} pick.py calls {" ".join(kit)}'); [print(f'  {"":28} scripts/{s}') for s in scripts if s not in seen and not seen.add(s)]; show and print(f'  {"":28} read as an example: showcase/{show}/')
-    print(f'\nAbout {tot:,} words in all, spread over the work.' + ('  That is a lot at once: which of these does the person really need?' if len(T) > 7 else ''))
+        kit = [k for k in kit if k not in seen]; seen.update(kit); kit and print(f'  {"":28} pick.py calls {" ".join(kit)}'); [print(f'  {"":28} scripts/{s}') for s in scripts if s not in seen and not seen.add(s)]; show and print(f'  {"":28} only if you do not see how: showcase/{show}/')
+    print(f'\nAbout {round(tot * 1.45, -2):,.0f} tokens in all, spread over the work.' + ('  That is a lot at once: which of these does the person really need?' if len(T) > 7 else ''))
 def main(a):
     if not a: print(__doc__.split('\n')[0] + '\n'); [print(f'  {t:9} {v[2]}') for t, v in TOPICS.items()]; return
     if a[0] == 'ask': return ask(a[1] if len(a) > 1 else 'movie')

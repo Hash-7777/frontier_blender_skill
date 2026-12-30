@@ -3,14 +3,14 @@
 The one habit that separates a render from a picture. Every round costs seconds.
 
 ```
-1  draw it small                RES=640x360, one moment, the engine of the film
-2  open the picture             and say aloud what it shows, as if somebody else had made it
+1  draw it small                look.py scenes/open.py 1,45,90: the moments that matter, on one sheet
+2  open that sheet              and say what it shows, as if somebody else had made it
 3  object                       three things a photographer, a builder and a tired stranger would say
 4  fix the worst one            only that one
-5  draw the same moment again   put both side by side: is it better, or only different?
+5  draw the same moment again   look.py scenes/open.py 45 was: is it better, or only different?
 ```
 
-Stop after a round that finds nothing worth fixing. Three rounds at least for anything that is shown.
+Stop after a round that finds nothing worth fixing. Three rounds at least for anything that is shown. Write down the three objections, not a description of the picture. Fix the one that is seen first by a stranger; a round that only polishes what nobody notices is a wasted one.
 
 ## Ask in this order
 

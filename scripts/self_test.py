@@ -3,6 +3,7 @@
 """Does the kit still tell the truth? Small things with known answers, held against what the tools say.
 
   python3 scripts/self_test.py            everything, under a minute
+  python3 scripts/self_test.py all        with a line for every check; without a window only what is wrong is told
   python3 scripts/self_test.py game       one part: words sound night tiles game plants weather streets rigs film
 
 game   a box with a known weight, a floor with one bad seam, far copies that must be farther than near ones, a file read back
@@ -13,11 +14,12 @@ weather wind, waves and a boat held against their own numbers, loops that close,
 rigs   a walk of known speed, a cycle that closes and one that does not, five bones where four are allowed, wind, a card
 film   the draft engine draws, clay becomes a closed skin, a person's camera stands where the person stands, an effect is the same twice
 sound  left is left in every room, an engine is called an engine and a throat is not, dread is darker than terror, silence is silent
-night  the bar tells the truth about a job in parts, the disk gets room without losing a picture, two kinds of picture join into one film
+night  the bar tells the truth about a job in parts, the disk gets room without losing a picture, two kinds of picture join into one film, a look costs one small sheet
 words  every file a guide names is there, every call it names exists, nothing private is written down"""
 import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SKILL = os.path.dirname(HERE); KIT = os.path.join(SKILL, 'blender'); PARTS = ('words', 'sound', 'night', 'tiles', 'game', 'plants', 'weather', 'streets', 'rigs', 'film'); bad = []
-def ok(what, good, say=''): print(('  ok     ' if good else '  WRONG  ') + what + (f'   {say}' if say != '' else ''), flush=True); good or bad.append(what); return good
+LIVE = sys.stdout.isatty() or 'all' in sys.argv or 'SAYALL' in os.environ; count = [0]
+def ok(what, good, say=''): count.__setitem__(0, count[0] + bool(good)); (LIVE or not good) and print(('  ok     ' if good else '  WRONG  ') + what + (f'   {say}' if say != '' else ''), flush=True); good or bad.append(what); return good
 
 
 def words():
@@ -65,6 +67,7 @@ def night():
             s = 'frames/full/one/'; Image.new('RGBA', (320, 180), (9, 9, 9, 90)).save('a/see.png'); Image.fromarray(np.full((180, 320), 40000, 'u2')).save('a/deep.png'); open('a/cut.png', 'wb').write(open(s + '00001.png', 'rb').read()[:3000]); ok('glass, 16 bits and half a file stay as they are', not any(M.shrink(f'a/{q}.png') for q in ('see', 'deep', 'cut')) and all(os.path.exists(f'a/{q}.png') for q in ('see', 'deep', 'cut')) and not M.whole('a/cut.png'))
             was = np.asarray(Image.open(s + '00004.png'), 'f4'); new = s + '00006.png'; os.utime(new); n = M.make([s]); off = np.abs(np.asarray(Image.open(s + '00004.jpg'), 'f4') - was).mean(); ok('room is made, the newest is left alone, the eye sees no change', n == 5 and os.path.exists(new) and off < 2.5, f'{n} pictures, {off:.1f} of 255')
             json.dump(dict(fps=6, size='320x180', shots=[dict(name='one', frames=6, start=0), dict(name='two', frames=6, start=1)]), open('cut.json', 'w')); ok('nothing counts as missing', [len(F.have('full', x)) for x in ('one', 'two')] == [6, 6] and not F.lone('full', 'two', 6))
+            import look as K; w, h = K.sheet([(str(k), F.pic('full', 'one', k)) for k in range(1, 7)]); w1, h1 = K.sheet([('a', F.pic('full', 'two', 1))], at=(.9, .9)); open('bad.py', 'w').write('x = 1\ny = nothing\n'); subprocess.run([sys.executable, 'bad.py'], stderr=open('out/look.log', 'w')); e = K.broke('out/look.log').split('\n'); ok('one small sheet for six pictures, a piece at its true size, an error in three lines', w == 1200 and h < 500 and (w1, h1) == (320, 180) and len(e) == 3 and 'nothing' in e[0] and e[1] == 'bad.py:2', (w, h, e))
             if shutil.which('ffmpeg'): F.join('full'); r = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames,width', '-of', 'csv=p=0', 'out/full/film.mov'], capture_output=True, text=True).stdout.strip(); ok('both kinds join into one film', r == '320,12', r)
         finally: os.chdir(home)
 
@@ -147,7 +150,7 @@ def inside(part):
         L = effect.blast(); x1 = effect.state(L[4], .3)[0]; effect._made.clear(); x2 = effect.state(L[4], .3)[0]; ok('an effect is the same twice', np.allclose(x1, x2) and len(x1) > 10); k = effect.cost(L, 1.8); ok('and has a price', k['alive'] > 50 and k['painted_over'] > 0 and k['draw_calls'] == len(L), k); s.render.engine = 'BLENDER_WORKBENCH'; r = s.render; r.resolution_x, r.resolution_y = 96, 54; r.filepath = tmp + '/d.png'; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(r.filepath); q = np.array(im.pixels[:]); ok('the draft engine draws', q.std() > .01)
 
 def main(a):
-    todo = [p for p in PARTS if not a or p in a]; print(f'self test: {", ".join(todo)}')
+    a = [q for q in a if q != 'all']; todo = [p for p in PARTS if not a or p in a]; print(f'self test: {", ".join(todo)}')
     for p in todo:
         if p in ('words', 'sound', 'night', 'tiles'):
             try: globals()[p]()
@@ -156,9 +159,9 @@ def main(a):
         sys.path.insert(0, HERE); from plan_render import find_blender
         b = find_blender()
         if not ok(f'{p}: Blender is here', bool(b)): continue
-        r = subprocess.run([b, '-b', '--factory-startup', '--python-exit-code', '3', '--python', os.path.abspath(__file__), '--', p], capture_output=True, text=True, errors='replace', env=dict(os.environ, KIT=KIT, ENGINE='eevee', RES='320x180')); [print(l) for l in r.stdout.split('\n') if l.startswith(('  ok', '  WRONG'))]; '  WRONG' in r.stdout and bad.append(p)
+        r = subprocess.run([b, '-b', '--factory-startup', '--python-exit-code', '3', '--python', os.path.abspath(__file__), '--', p], capture_output=True, text=True, errors='replace', env=dict(os.environ, KIT=KIT, ENGINE='eevee', RES='320x180', SAYALL='1')); [count.__setitem__(0, count[0] + l.startswith('  ok')) or (LIVE or l.startswith('  WRONG')) and print(l) for l in r.stdout.split('\n') if l.startswith(('  ok', '  WRONG'))]; '  WRONG' in r.stdout and bad.append(p)
         if r.returncode: print((r.stdout + r.stderr)[-1800:]); bad.append(p)
-    print('\nall true' if not bad else f'\n{len(bad)} wrong'); return 1 if bad else 0
+    print(f'\nall {count[0]} true' if not bad else f'\n{len(bad)} wrong'); return 1 if bad else 0
 
 if __name__ == '__main__':
     if '--' in sys.argv and 'blender' in sys.argv[0].lower(): inside(sys.argv[sys.argv.index('--') + 1])
