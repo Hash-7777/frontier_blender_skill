@@ -50,6 +50,8 @@ How to build one:
 - **One to four words,** as tall as a fifth of the picture, on the quiet side. In the color of the film's own lettering, with a dark edge. No second line unless it is the unit of a number.
 - More contrast and color than the film, about a fifth more: it stands among loud neighbors. No arrows, no red circles, no surprised face that is not in the film.
 - **Nothing in the lower right corner:** the running time covers it. Nothing important in the outer twentieth.
+- **A frightening film, a harmless picture.** Sites hide or limit thumbnails with blood, wounds, bodies, weapons or a frightened child. Show the shape instead: a black outline against a warm light, two bright eyes, long hands. It frightens more, passes everywhere, and is read at the size of a stamp. Take red off the thing itself and out of the words, and keep blood and death out of the title and the tags.
+- **The words can be a thing in the picture:** on a screen, a door, a sign. Then the name of the film explains the scene, and nothing is pasted on. Draw letters taller than usual, close the gap at an apostrophe, and set the screen darker than it looks right, or its color bleaches.
 - **The stamp test.** 168 dots wide: can one say in a second what it is? Then in gray: does the subject still stand out?
 - Size: 16:9, 1280x720 at least, larger if the still is larger; under 2 MB passes everywhere.
 
