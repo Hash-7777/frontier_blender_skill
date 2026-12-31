@@ -108,4 +108,5 @@ RES=640x360 SPP=8   a look                             RES=1920x1080 SPP=16   fo
 | `plants.tree` `bush` `hedge` `vine` `palm` `tufts`, `.mesh` `.real` `.lods` | plants for games and for films |
 | `leaves.bloom(name, kind, size, open=)` | one flower, petal by petal: `rose` `daisy` `blossom` `petal` |
 | `streets.Street(kind, long, tiles, seed)`, `.mesh` `.plant` `.light` `.eye` `.price` | a street of any country; `python3 blender/streetbook.py` lists them |
+| `keep.place(name, path)` | a hero or a place as a file of its own, pictures packed |
 | `alive.chase(poses)` `near.near(name)` | a body that goes from pose to pose on springs; distances for `scripts/steady.py` |

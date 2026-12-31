@@ -37,6 +37,7 @@ Each of these cost somebody an evening. Add a line whenever something goes wrong
 - **The first picture is slow.** The graphics chip prepares its materials once. Measure the second.
 - **A time taken from one easy shot is wrong by half.** Measure every shot.
 - **Pictures got slower and slower.** Memory ran out: close the other Blender, never run a voice beside it.
+- **Fell over an hour later.** A part was switched off for a test, and the long run used another switch. Test with exactly the line that will run through the night.
 - **A film of two halves.** Something was changed while it was being drawn. Finish, or start again.
 - **A cloth or a body with a point where hundreds of edges meet** stops the smoothing step for seconds a picture. Build it from an even net.
 

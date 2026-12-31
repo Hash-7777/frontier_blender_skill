@@ -66,8 +66,9 @@ Only the first two lines are seen before "more". They do all the work.
 3. What is new, in short lines, each one something a person can do now.
 4. What it always did. What it costs **and what somebody must already have**. How the film was made: the machine, the hours. True numbers from the render, not from memory, and only the hours of **this** film: a count over a whole conversation holds other work too.
 5. Chapters (`post_check.py starts` gives the cuts). Names that make curious and do not give the ending away.
-6. One request, once: a star, a follow, a question. Then who made it, and everybody whose work is in it.
-7. Three to five hashtags at the very end. A site shows three of them near the title and ignores all when there are more than sixty.
+6. Links that belong to it, in groups of two or three: this, the one before it, what to watch next, where to find you. Open each one that day, also those copied from an older text: accounts get renamed and nobody notices. A list of everything you ever made helps nobody.
+7. One request, once: a star, a follow, a question. Then who made it, and everybody whose work is in it.
+8. Three to five hashtags at the very end. A site shows three of them near the title and ignores all when there are more than sixty.
 
 The words people would type to find it stand in the first two sentences as part of real sentences. A row of keywords is against the rules and helps nobody.
 
@@ -100,7 +101,8 @@ A page with six small loops shows more than a page with one link. `scripts/page_
 - **On top one of 7 to 9 seconds with two scenes, not ten:** the one where something is made, in one piece, and the most powerful picture of the film. A whole story in 15 seconds was called slow with parts nobody needs; ten moments of half a second were restless. Below it pairs, each with one sentence.
 - **It must not lag.** Every picture of the film exactly once: a clip at 20 pictures a second from a film of 24 drops every sixth, and the eye sees it. Slowing a moment repeats pictures. If a moment is too short, draw it again for the page with a lens that stays; faster is `play=1.25`, which skips none.
 - A moment earns its place if it is understood in one second without sound. Something is built, opened, changed. A turn of the head is a gray smear there, a sudden scream has no place on a page.
-- What is dark or far is cut closer (`zoom=1.4`). Lay every clip out as a sheet and look for labels that belong to the moment before.
+- Dark floors and skies fall into squares when a clip is pressed too hard. The script takes ten bits for that; look at the darkest second at true size.
+- What is dark or far is cut closer (`zoom=1.4`, `at=.4,.6`). Lay every clip out as a sheet and look for labels that belong to the moment before.
 
 ## Short pieces of the same film
 
@@ -109,9 +111,10 @@ Cut two or three upright pieces of 10 to 25 seconds, each with its **own** hook 
 ## The day it goes out
 
 1. What the film points to is live and works: open every link yourself, on a phone, not signed in.
-2. The film is up but not listed. Title, description, thumbnail and chapters are in. Play it once from the site itself, with sound.
-3. Its link goes where it belongs (the page, the release notes). Then the film is made public, then the captions follow.
-4. The person stays for the first hour and answers. Prepare five answers with them: what does it cost, does it run on mine, is this really from words, how long did it take, can I use it for work. Honest and short, also when somebody is rude.
+2. **The file that goes up** has the pictures of the approved film untouched and its sound uncompressed, because the site presses both again: `WAV=sound/film.wav scripts/deliver.sh film.mov Name`. It lies beside the thumbnail, both with the film's name, where the person looks first.
+3. The film is up but not listed. Title, description, thumbnail and chapters are in. Play it once from the site itself, with sound.
+4. Its link goes where it belongs (the page, the release notes). Then the film is made public, then the captions follow.
+5. The person stays for the first hour and answers. Prepare five answers with them: what does it cost, does it run on mine, is this really from words, how long did it take, can I use it for work. Honest and short, also when somebody is rude.
 
 ## Afterwards
 

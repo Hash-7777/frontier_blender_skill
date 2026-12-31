@@ -176,6 +176,16 @@ After a change to the cut, run it again: chapters move with the cut and nobody n
 `film_memory.py add` with stills from across the film, a line in `guides/craft/traps.md` for everything that went wrong and for everything the person
 said about taste, so that the next film starts where this one ended. Voices, recordings and real data stay out of the skill.
 
+**Heroes and places become files of their own,** while the scene still runs: as the last line of a scene, at its best picture, `keep.place('old_house', 'library/old_house.blend', leave=[creature], groups={'ceilings': ('ceiling',)})`. Then
+`blender -b --factory-startup --python blender/keep.py -- library/*.blend` opens each one alone and says what is missing. Draw one picture from each: a house whose ceiling cannot come off is no map.
+
+**Then room on the disk, never before the film is approved.** The drawn pictures are the largest thing a film leaves.
+
+1. Hold the library against the film folder, file by file. It is older than you think: the best wave of a film once lay only in the folder that was to be emptied.
+2. Count the pictures in the finished film, in every copy that stays.
+3. Show a list: what goes, how big, what stays, and the price in one sentence: *a change later means drawing those scenes again, about so many hours*. One yes for that list. What is not on it stays.
+4. Count once more right before; delete only if it is still the same. Then say how much is free.
+
 ## What each stage caught
 
 Kept here because it shows which stage may never be skipped.

@@ -26,6 +26,7 @@ TOPICS = dict(
     score=('movie', 5, 'music for every scene: dread, chase, silence, relief', ['movie/music', 'movie/sound'], [], ['players.py', 'sound_kit.py'], ''),
     voice=('movie', 5, 'a narrator, or something that should not speak', ['movie/voices'], [], ['voice.py'], ''),
     night=('movie', 7, 'the long render, and what to check before it', ['movie/drafts', 'movie/night'], [], ['render_film.py', 'film_bar.py', 'room.py'], ''),
+    keeping=('both', 9, 'heroes and places as files of their own, room on the disk', ['movie/road'], ['keep'], ['room.py'], ''),
     posting=('movie', 8, 'title, thumbnail, description', ['movie/release'], [], ['thumb.py', 'post_check.py', 'page_clips.py'], ''),
     prop=('game', 2, 'one thing, light and baked, with a report', ['game/budgets', 'game/mesh', 'game/textures'], ['game'], ['game_asset.py'], 'lantern'),
     far=('game', 4, 'copies for the distance', ['game/lods'], ['game'], [], ''),
